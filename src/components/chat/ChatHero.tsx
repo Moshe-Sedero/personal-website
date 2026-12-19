@@ -1,9 +1,4 @@
-const SUGGESTED_PROMPTS = [
-  "What's Moshe's experience in AV/ADAS?",
-  "What cloud projects has he led?",
-  "Tell me about his Gen AI background",
-  "How can I contact Moshe?",
-]
+import { chatCopy } from "@/data/chat"
 
 interface ChatHeroProps {
   onPromptClick: (prompt: string) => void
@@ -22,7 +17,7 @@ export function ChatHero({ onPromptClick }: ChatHeroProps) {
         </p>
       </div>
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 w-full max-w-lg">
-        {SUGGESTED_PROMPTS.map((prompt) => (
+        {chatCopy.suggestedPrompts.map((prompt) => (
           <button
             key={prompt}
             onClick={() => onPromptClick(prompt)}

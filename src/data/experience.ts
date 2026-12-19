@@ -1,15 +1,19 @@
+import type { DiagramKind } from "./diagrams"
+
 export interface Role {
   title: string
   period: string
   highlights: string[]
-  image?: string
+  diagram?: DiagramKind
 }
 
 export interface ExperienceEntry {
   company: string
   context?: string
+  // One-line message for the chapter, shown under the company name
+  tagline?: string
   period: string
-  images?: string[]
+  diagram?: DiagramKind
   roles: Role[]
 }
 
@@ -17,6 +21,7 @@ export const experience: ExperienceEntry[] = [
   {
     company: "Cloud & AI Technical Development",
     context: "Independent - AI-Assisted Engineering & Cloud Development",
+    tagline: "Applying AI-assisted engineering to real products, end to end.",
     period: "June 2025 - Present",
     roles: [
       {
@@ -32,12 +37,13 @@ export const experience: ExperienceEntry[] = [
   {
     company: "General Motors (GM) - Technical Center Israel",
     context: "R&D hub for Autonomous Vehicle (AV) and Advanced Driver Assistance System (ADAS) technologies.",
+    tagline: "Took a synthetic data pipeline from PoC to production for perception teams on three sites.",
     period: "2021 - June 2025",
+    diagram: "pipeline",
     roles: [
       {
         title: "Technical Project Manager",
         period: "2024–2025",
-        image: "/ML-pipeline.png",
         highlights: [
           "Owned a synthetic data pipeline end-to-end, from PoC to production.",
           "Coordinated across Perception, DevOps, product, and program teams up to Director level, plus external vendors.",
@@ -49,7 +55,7 @@ export const experience: ExperienceEntry[] = [
       {
         title: "Simulation Operations Team Leader",
         period: "2022–2024",
-        image: "/Point-cloud.png",
+        diagram: "simulation",
         highlights: [
           "Led a 5-person Simulation Operations team, driving tool adoption through training and support.",
           "Championed migration to a cloud-hosted platform, boosting adoption and scaling simulation capacity.",
@@ -69,8 +75,9 @@ export const experience: ExperienceEntry[] = [
   },
   {
     company: "Israel Aerospace Industries (IAI) - Space Division",
+    tagline: "A decade operating satellites in orbit, where there is no undo.",
     period: "2011 - 2021",
-    images: ["/Operator-desk.png"],
+    diagram: "orbit",
     roles: [
       {
         title: "On-Orbit Operations & Systems Engineering",

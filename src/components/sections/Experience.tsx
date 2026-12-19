@@ -1,128 +1,114 @@
 "use client"
 
 import { useState } from "react"
-import Image from "next/image"
-import { ChevronDown, ChevronUp } from "lucide-react"
-import { experience } from "@/data/experience"
-import { TiltCard } from "@/components/TiltCard"
+import { ChevronDown } from "lucide-react"
+import { experience, type Role } from "@/data/experience"
+import { sectionCopy } from "@/data/profile"
+import { SectionHeading } from "@/components/SectionHeading"
+import { FlowDiagram } from "@/components/FlowDiagram"
+
+function Highlights({ items, id }: { items: string[]; id?: string }) {
+  return (
+    <ul id={id} className="space-y-2.5">
+      {items.map((h) => (
+        <li key={h} className="flex gap-3 text-sm text-[var(--muted)] leading-relaxed">
+          <span className="flex-shrink-0 mt-0.5 text-[var(--accent-50)]" aria-hidden>
+            ▸
+          </span>
+          <span>{h}</span>
+        </li>
+      ))}
+    </ul>
+  )
+}
+
+function RoleCard({ role, id, open, onToggle }: { role: Role; id: string; open: boolean; onToggle: () => void }) {
+  return (
+    <div className="rounded-xl border border-[var(--border)] bg-[var(--card)] hover:border-[var(--accent-40)] transition-colors">
+      <h4>
+        <button
+          type="button"
+          className="w-full flex items-center justify-between gap-3 p-4 sm:p-5 text-left rounded-xl cursor-pointer"
+          onClick={onToggle}
+          aria-expanded={open}
+          aria-controls={id}
+        >
+          <span className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
+            <span className="font-semibold text-[var(--foreground)]">{role.title}</span>
+            {role.period && <span className="font-mono text-xs text-[var(--muted)]">{role.period}</span>}
+          </span>
+          <ChevronDown
+            size={18}
+            aria-hidden="true"
+            className={`flex-shrink-0 text-[var(--accent)] transition-transform ${open ? "rotate-180" : ""}`}
+          />
+        </button>
+      </h4>
+      {open && (
+        <div className="px-4 sm:px-5 pb-5 space-y-5">
+          <Highlights items={role.highlights} id={id} />
+          {role.diagram && <FlowDiagram kind={role.diagram} />}
+        </div>
+      )}
+    </div>
+  )
+}
 
 export function Experience() {
-  const [expanded, setExpanded] = useState<Record<string, boolean>>(() => {
-    const initial: Record<string, boolean> = {}
-    experience.forEach((entry) => {
-      entry.roles.forEach((_, j) => {
-        initial[`${entry.company}-${j}`] = false
-      })
-    })
-    return initial
-  })
-
-  const toggle = (key: string) => {
-    setExpanded((prev) => ({ ...prev, [key]: !prev[key] }))
-  }
+  const [expanded, setExpanded] = useState<Record<string, boolean>>({})
+  const toggle = (key: string) => setExpanded((prev) => ({ ...prev, [key]: !prev[key] }))
 
   return (
-    <section id="experience" className="max-w-5xl mx-auto px-4 sm:px-6 py-16">
-      <h2 className="text-2xl font-bold mb-12">Experience</h2>
+    <section id="experience" className="section">
+      <SectionHeading index={1} {...sectionCopy.experience} />
       <div className="relative">
-        <div className="absolute left-0 top-2 bottom-2 w-px bg-[var(--border)]" />
-        {experience.map((entry, i) => (
-          <div key={i} className="relative pl-10 pb-14 last:pb-0">
-            <div className="absolute left-0 top-1.5 w-3 h-3 rounded-full -translate-x-1/2 ring-4 ring-[var(--background)]" style={{ background: "var(--accent-60)" }} />
-            <div className="mb-5">
-              <div className="flex flex-wrap items-baseline gap-3">
-                <h3 className="text-xl font-bold">{entry.company}</h3>
-                <span className="text-sm font-medium text-[var(--accent)]">{entry.period}</span>
-              </div>
-              {entry.context && (
-                <p className="text-sm text-[var(--muted)] mt-1">{entry.context}</p>
-              )}
-            </div>
+        {/* Track and the scroll-driven fill (see .timeline-fill in globals.css) */}
+        <div aria-hidden className="absolute left-[5px] top-2 bottom-2 w-px bg-[var(--border)]">
+          <div className="timeline-fill absolute inset-0" />
+        </div>
 
-            {entry.images && entry.images.length > 0 && (
-              <div className={`grid gap-3 mb-5 ${entry.images.length === 1 ? "grid-cols-1 max-w-sm md:max-w-2xl" : "grid-cols-2"}`}>
-                {entry.images.map((src, k) => (
-                  <div key={k} className="relative aspect-video rounded-lg overflow-hidden border border-[var(--border)]">
-                    <Image
-                      src={src}
-                      alt={`${entry.company} visual ${k + 1}`}
-                      fill
-                      sizes={entry.images?.length === 1 ? "(max-width: 768px) 100vw, 672px" : "(max-width: 768px) 50vw, 480px"}
-                      className="object-cover opacity-80 hover:opacity-100 transition-opacity"
-                    />
-                  </div>
-                ))}
-              </div>
-            )}
+        <ol className="space-y-16 sm:space-y-20">
+          {experience.map((entry, i) => {
+            // A single untitled role (the current chapter) shows its points directly, no accordion.
+            const flat = entry.roles.length === 1 && !entry.roles[0].title
+            return (
+              <li key={entry.company} className="timeline-chapter relative pl-9 sm:pl-12">
+                <span
+                  aria-hidden
+                  className="absolute left-0 top-1.5 w-[11px] h-[11px] rounded-full bg-[var(--accent)] ring-4 ring-[var(--background)]"
+                />
+                <p className="font-mono text-xs tracking-widest uppercase text-[var(--accent)]">{entry.period}</p>
+                <h3 className="mt-2 text-xl sm:text-2xl font-bold text-[var(--foreground)]">{entry.company}</h3>
+                {entry.tagline && (
+                  <p className="mt-2 text-base sm:text-lg text-[var(--foreground)]/90 leading-snug max-w-2xl">{entry.tagline}</p>
+                )}
+                {entry.context && <p className="mt-2 text-sm text-[var(--muted)] max-w-2xl">{entry.context}</p>}
 
-            <div className="space-y-4">
-              {entry.roles.map((role, j) => {
-                const key = `${entry.company}-${j}`
-                const isOpen = expanded[key] ?? false
-                return (
-                  <div key={j}>
-                    <TiltCard className="bg-[var(--card)] border border-[var(--border)] rounded-xl p-5 hover:border-[var(--accent)] transition-colors">
-                      <h4 className={isOpen ? "mb-4" : ""}>
-                      <button
-                        type="button"
-                        className="w-full flex items-center justify-between gap-2 cursor-pointer text-left rounded-md"
-                        onClick={() => toggle(key)}
-                        aria-expanded={isOpen}
-                        aria-controls={`role-${i}-${j}`}
-                      >
-                        <span className="flex flex-wrap items-baseline gap-2">
-                          {role.title && (
-                            <span className="font-semibold text-[var(--foreground)]">{role.title}</span>
-                          )}
-                          {role.period && (
-                            <span className="text-xs text-[var(--muted)] bg-[var(--background)] px-2 py-0.5 rounded-full border border-[var(--border)]">
-                              {role.period}
-                            </span>
-                          )}
-                        </span>
-                        <span
-                          className="flex items-center gap-1 flex-shrink-0 text-xs font-medium px-2.5 py-1 rounded-full border transition-colors"
-                          style={{
-                            color: "var(--accent)",
-                            borderColor: "var(--accent-40)",
-                            background: isOpen ? "var(--accent-40)" : "transparent",
-                          }}
-                        >
-                          {isOpen ? "Hide details" : "Show details"}
-                          {isOpen ? <ChevronUp size={14} aria-hidden="true" /> : <ChevronDown size={14} aria-hidden="true" />}
-                        </span>
-                      </button>
-                      </h4>
-                      {isOpen && (
-                        <ul id={`role-${i}-${j}`} className="space-y-2.5">
-                          {role.highlights.map((h, k) => (
-                            <li key={k} className="flex gap-3 text-sm text-[var(--muted)] leading-relaxed">
-                              <span className="flex-shrink-0 mt-0.5" style={{ color: "var(--accent-50)" }}>▸</span>
-                              <span>{h}</span>
-                            </li>
-                          ))}
-                        </ul>
-                      )}
-                    </TiltCard>
-                    {role.image && (
-                      <div className="max-w-sm md:max-w-2xl mt-3">
-                        <div className="relative aspect-video rounded-lg overflow-hidden border border-[var(--border)]">
-                          <Image
-                            src={role.image}
-                            alt={`${role.title} visual`}
-                            fill
-                            sizes="(max-width: 768px) 100vw, 672px"
-                            className="object-cover opacity-80 hover:opacity-100 transition-opacity"
-                          />
-                        </div>
-                      </div>
-                    )}
-                  </div>
-                )
-              })}
-            </div>
-          </div>
-        ))}
+                <div className="mt-6 space-y-3">
+                  {flat ? (
+                    <div className="rounded-xl border border-[var(--border)] bg-[var(--card)] p-4 sm:p-5">
+                      <Highlights items={entry.roles[0].highlights} />
+                    </div>
+                  ) : (
+                    entry.roles.map((role, j) => {
+                      const key = `${i}-${j}`
+                      return (
+                        <RoleCard
+                          key={key}
+                          role={role}
+                          id={`role-${key}`}
+                          open={!!expanded[key]}
+                          onToggle={() => toggle(key)}
+                        />
+                      )
+                    })
+                  )}
+                  {entry.diagram && <FlowDiagram kind={entry.diagram} />}
+                </div>
+              </li>
+            )
+          })}
+        </ol>
       </div>
     </section>
   )

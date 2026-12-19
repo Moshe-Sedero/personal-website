@@ -1,60 +1,46 @@
-"use client"
-
-import { Icon } from "@iconify/react"
+import { Cloud, SquareCode } from "lucide-react"
 import { skills } from "@/data/skills"
+import { sectionCopy } from "@/data/profile"
+import { skillIcons } from "@/data/skill-icons"
+import { SectionHeading } from "@/components/SectionHeading"
 
-const SKILL_ICONS: Record<string, string> = {
-  // Project Management
-  "Jira":             "logos:jira",
-  "Confluence":       "logos:confluence",
-  // DevOps & Cloud
-  "Git":              "logos:git-icon",
-  "Jenkins":          "logos:jenkins",
-  "Docker":           "logos:docker-icon",
-  "Linux":            "logos:linux-tux",
-  "AWS":              "logos:aws",
-  "GCP":              "logos:google-cloud",
-  // Programming & Scripting
-  "Python":           "logos:python",
-  "Bash":             "logos:bash-icon",
-  // Dev Tools
-  "GitHub":           "simple-icons:github",
-  "VS Code":          "logos:visual-studio-code",
-  // Generative AI
-  "Claude Code":      "simple-icons:anthropic",
-  "Google AI Studio": "logos:google-gemini",
-  "NotebookLM":       "logos:google-icon",
+// Brands that Simple Icons no longer ships get a neutral lucide glyph instead.
+const FALLBACK_ICONS: Record<string, typeof Cloud> = { AWS: Cloud, "VS Code": SquareCode }
+
+function SkillIcon({ name }: { name: string }) {
+  const icon = skillIcons[name]
+  if (icon) {
+    return (
+      <svg viewBox="0 0 24 24" width={18} height={18} aria-hidden="true" fill="currentColor">
+        <path d={icon.path} />
+      </svg>
+    )
+  }
+  const Fallback = FALLBACK_ICONS[name]
+  return Fallback ? <Fallback size={18} aria-hidden="true" /> : null
 }
 
 export function Skills() {
   return (
-    <section id="skills" className="max-w-5xl mx-auto px-4 sm:px-6 py-16">
-      <h2 className="text-2xl font-bold mb-8">Technical Skills</h2>
+    <section id="skills" className="section">
+      <SectionHeading index={3} {...sectionCopy.skills} />
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
         {Object.entries(skills).map(([category, items]) => (
-          <div
-            key={category}
-            className="bg-[var(--card)] border border-[var(--border)] rounded-lg p-5 space-y-3"
-          >
-            <h3 className="text-sm font-semibold text-[var(--accent)] uppercase tracking-wide">
-              {category}
-            </h3>
-            <div className="flex flex-wrap gap-2">
-              {(items as readonly string[]).map((skill) => {
-                const iconId = SKILL_ICONS[skill]
-                return (
-                  <span
-                    key={skill}
-                    className="inline-flex items-center gap-2 text-base px-4 py-2 rounded-full border border-[var(--border)] text-[var(--foreground)] hover:border-[var(--accent)] transition-colors"
-                  >
-                    {iconId && (
-                      <Icon icon={iconId} width={26} height={26} />
-                    )}
-                    {skill}
+          <div key={category} className="spotlight-card rounded-xl p-5 space-y-4">
+            <h3 className="font-mono text-xs uppercase tracking-widest text-[var(--accent)]">{category}</h3>
+            <ul className="flex flex-wrap gap-2">
+              {(items as readonly string[]).map((skill) => (
+                <li
+                  key={skill}
+                  className="group inline-flex items-center gap-2 text-sm px-3 py-1.5 rounded-full border border-[var(--border)] text-[var(--foreground)] hover:border-[var(--accent-60)] transition-colors"
+                >
+                  <span className="text-[var(--muted)] group-hover:text-[var(--foreground)] transition-colors">
+                    <SkillIcon name={skill} />
                   </span>
-                )
-              })}
-            </div>
+                  {skill}
+                </li>
+              ))}
+            </ul>
           </div>
         ))}
       </div>

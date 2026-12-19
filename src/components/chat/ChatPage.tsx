@@ -1,6 +1,6 @@
 "use client"
 
-import { useState, FormEvent } from "react"
+import { useEffect, useRef, useState, FormEvent } from "react"
 import { useChat } from "@ai-sdk/react"
 import { DefaultChatTransport } from "ai"
 import { ChatHero } from "./ChatHero"
@@ -27,6 +27,17 @@ export function ChatPage() {
   const handlePromptClick = (prompt: string) => {
     sendMessage({ text: prompt })
   }
+
+  // /assistant?q=... (from the starter questions on the home page) asks that question once.
+  const askedFromUrl = useRef(false)
+  useEffect(() => {
+    if (askedFromUrl.current) return
+    askedFromUrl.current = true
+    const q = new URLSearchParams(window.location.search).get("q")?.trim().slice(0, 500)
+    if (!q) return
+    window.history.replaceState(null, "", window.location.pathname)
+    sendMessage({ text: q })
+  }, [sendMessage])
 
   return (
     <div className="flex flex-col h-screen">

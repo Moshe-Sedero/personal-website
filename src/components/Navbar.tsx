@@ -12,7 +12,13 @@ export function Navbar() {
   return (
     <nav className="fixed top-0 w-full z-50 border-b border-[var(--border)] bg-[var(--background)]/80 backdrop-blur-sm">
       <div className="max-w-5xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
-        <Link href="/" className="font-semibold text-[var(--foreground)] hover:text-[var(--accent)] transition-colors">
+        <Link href="/" className="group inline-flex items-center gap-2.5 font-semibold text-[var(--foreground)]">
+          <span
+            aria-hidden
+            className="grid place-items-center w-8 h-8 rounded-lg border border-[var(--accent-60)] font-mono text-xs font-bold text-[var(--accent)] group-hover:bg-[var(--accent)] group-hover:text-[var(--accent-foreground)] transition-colors"
+          >
+            {profile.monogram}
+          </span>
           {profile.name}
         </Link>
 

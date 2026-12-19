@@ -1,18 +1,16 @@
 import Image from "next/image"
 import { Download, ExternalLink } from "lucide-react"
 import { presentations } from "@/data/presentations"
-import { TiltCard } from "@/components/TiltCard"
+import { sectionCopy } from "@/data/profile"
+import { SectionHeading } from "@/components/SectionHeading"
 
 export function Presentations() {
   return (
-    <section id="presentations" className="max-w-5xl mx-auto px-4 sm:px-6 py-16">
-      <h2 className="text-2xl font-bold mb-10">Presentations</h2>
+    <section id="presentations" className="section">
+      <SectionHeading index={5} {...sectionCopy.presentations} />
       <div className={`grid gap-6 ${presentations.length === 1 ? "max-w-2xl" : "sm:grid-cols-2"}`}>
         {presentations.map((p) => (
-          <TiltCard
-            key={p.title}
-            className="bg-[var(--card)] border border-[var(--border)] rounded-xl overflow-hidden hover:border-[var(--accent)] transition-colors"
-          >
+          <article key={p.title} className="spotlight-card rounded-xl overflow-hidden">
             {p.thumbnailPath && (
               <div className="aspect-video w-full relative">
                 <Image
@@ -26,10 +24,10 @@ export function Presentations() {
             )}
             <div className="p-6 space-y-4">
             <div className="flex items-center justify-between gap-3">
-              <span className="text-xs px-2 py-0.5 rounded-full border border-[var(--accent)] text-[var(--accent)]">
+              <span className="font-mono text-[11px] uppercase tracking-widest text-[var(--accent)]">
                 {p.audience}
               </span>
-              {p.date && <span className="text-xs text-[var(--muted)]">{p.date}</span>}
+              {p.date && <span className="font-mono text-xs text-[var(--muted)]">{p.date}</span>}
             </div>
             <h3 className="text-lg font-bold">{p.title}</h3>
             <p className="text-sm text-[var(--muted)] leading-relaxed">{p.description}</p>
@@ -68,7 +66,7 @@ export function Presentations() {
               )}
             </div>
             </div>
-          </TiltCard>
+          </article>
         ))}
       </div>
     </section>

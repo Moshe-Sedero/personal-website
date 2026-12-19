@@ -29,3 +29,23 @@ export const projects: Project[] = [
     builtWith: "Claude Code",
   },
 ]
+
+// Bento tiles next to the project cards. Numbers must stay verifiable from experience.ts and the CV.
+export const proofStats = [
+  { value: "5,000+", label: "ML training datasets from a pipeline taken from PoC to production" },
+  { value: "100+", label: "Satellite operators trained at IAI" },
+  { value: "20+", label: "Global workshops that made simulation self-serve" },
+] as const
+
+// This website, shown as a project in its own right.
+export const siteProject = {
+  name: "This site and its AI assistant",
+  description:
+    "A Next.js site on Vercel with an assistant that answers from my real experience data, and a WebGL hero written without a 3D library.",
+  techStack: ["Next.js", "Vercel AI SDK", "Groq", "WebGL", "Tailwind CSS"],
+  builtWith: "Claude Code",
+  assistantCta: "Interview the assistant",
+  askLabel: "Try asking",
+  githubUrl: "https://github.com/Moshe-Sedero/personal-website",
+  githubCta: "Source",
+} as const

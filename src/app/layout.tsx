@@ -2,6 +2,7 @@ import type { Metadata } from "next"
 import { Geist, Geist_Mono } from "next/font/google"
 import { Analytics } from "@vercel/analytics/react"
 import { MotionProvider } from "@/components/MotionProvider"
+import { SpotlightTracker } from "@/components/SpotlightTracker"
 import { profile, siteUrl, seo } from "@/data/profile"
 import "./globals.css"
 
@@ -49,6 +50,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd) }}
         />
         <MotionProvider>{children}</MotionProvider>
+        <SpotlightTracker />
         <Analytics />
       </body>
     </html>

@@ -11,10 +11,11 @@ Personal portfolio site for Moshe Sedero with an integrated AI chatbot assistant
 - Tailwind CSS with CSS custom properties
 - motion/react (v12) for animations
 - Vercel AI SDK + Groq (LLaMA 3.3 70B) for the chatbot
-- @iconify/react for skill icons
+- Skill icons: local SVG paths in `src/data/skill-icons.ts` (from Simple Icons, CC0); no runtime icon requests
+- Hero animation: plain WebGL in `src/components/HeroCanvas.tsx` (no 3D library)
 
 ## Key File Paths
-- **All site content (edit here for copy changes):** `src/data/` - profile.ts (also hero stats, hero/contact copy, nav, SEO strings), chat.ts, experience.ts, skills.ts, projects.ts, presentations.ts, education.ts
+- **All site content (edit here for copy changes):** `src/data/` - profile.ts (also hero stats and story, hero/contact/section copy, nav, SEO strings), chat.ts (also starter questions), diagrams.ts, skill-icons.ts, experience.ts, skills.ts, projects.ts, presentations.ts, education.ts
 - **Chatbot knowledge base:** `src/lib/system-prompt.ts` (reads from data/ files automatically)
 - **Page layout and section order:** `src/app/page.tsx`
 - **Global styles + CSS variables:** `src/app/globals.css`
@@ -30,7 +31,11 @@ Personal portfolio site for Moshe Sedero with an integrated AI chatbot assistant
 - **Border:** `var(--border)` = `#1f2937`
 
 ## Component Patterns
-- **TiltCard** (`src/components/TiltCard.tsx`) - wrap any card with hover tilt effect
+- **SectionHeading** (`src/components/SectionHeading.tsx`) - numbered eyebrow + title; copy in `sectionCopy` (profile.ts), index = position in page order
+- **.section** (globals.css) - shared width, gutters and vertical rhythm for every section
+- **.spotlight-card** (globals.css + `SpotlightTracker`) - card with a pointer-following accent glow (replaced TiltCard)
+- **FlowDiagram** (`src/components/FlowDiagram.tsx`) - step diagrams used in Experience; steps in `src/data/diagrams.ts`
+- **HeroCanvas** - scroll-driven particle story; chapters in `heroStory` (profile.ts), stages marked with `data-hero-stage`
 - **AnimatedSection** (`src/components/AnimatedSection.tsx`) - scroll-in fade wrapper
 
 ## Verification Command

@@ -8,6 +8,7 @@ export const notFoundCopy = {
 
 export const profile = {
   name: "Moshe Sedero",
+  monogram: "MS",
   title: "Technical Program Manager | Space, Autonomous Vehicles & AI",
   heroHeadline: "Technical Program Manager for systems that can't fail.",
   heroTagline: "From Satellite Orbits to Autonomous Vehicles - Engineering at the Edge of Complex Systems",
@@ -58,7 +59,6 @@ export const heroStory = [
 ] as const
 
 export const contactCopy = {
-  title: "Let's talk",
   body: "Happy to talk program management, space and autonomous systems, or applied AI. The fastest way to reach me is email.",
   emailCta: "Email me",
   linkedinCta: "LinkedIn",
@@ -75,6 +75,17 @@ export const seo = {
   ogEyebrow: "Technical Program Manager",
   assistantOgEyebrow: "Interview my AI",
   assistantOgHeadline: "Ask my AI assistant about my experience.",
+} as const
+
+// Section eyebrows and titles, numbered in page order by SectionHeading.
+export const sectionCopy = {
+  experience: { eyebrow: "Mission log", title: "Experience" },
+  projects: { eyebrow: "Proof", title: "Projects and results" },
+  skills: { eyebrow: "Toolbox", title: "Technical skills" },
+  about: { eyebrow: "Profile", title: "About" },
+  presentations: { eyebrow: "Talks", title: "Presentations" },
+  education: { eyebrow: "Foundation", title: "Education" },
+  contact: { eyebrow: "Contact", title: "Let's talk" },
 } as const
 
 export const navLinks = [
