@@ -25,6 +25,7 @@ export function ChatPage() {
   }
 
   const handlePromptClick = (prompt: string) => {
+    if (isLoading) return
     sendMessage({ text: prompt })
   }
 
@@ -40,7 +41,7 @@ export function ChatPage() {
   }, [sendMessage])
 
   return (
-    <div className="flex flex-col h-screen">
+    <div className="flex flex-col h-[100dvh]">
       <Navbar />
       <main id="main" className="flex flex-col flex-1 max-w-3xl w-full mx-auto pt-16 overflow-hidden">
         {messages.length === 0 ? (
@@ -69,7 +70,9 @@ export function ChatPage() {
           input={input}
           onChange={setInput}
           onSubmit={handleSubmit}
+          onPromptClick={handlePromptClick}
           isLoading={isLoading}
+          showPrompts={messages.length > 0}
         />
       </main>
     </div>

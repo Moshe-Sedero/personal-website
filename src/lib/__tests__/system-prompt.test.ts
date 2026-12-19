@@ -50,4 +50,17 @@ describe('buildSystemPrompt', () => {
     expect(prompt).toContain('KCD2 Dice Game')
     expect(prompt).toContain('Claude Code')
   })
+
+  it('answers in the visitor language and adds talks and key numbers', () => {
+    const prompt = buildSystemPrompt()
+    expect(prompt).toContain('same language as the visitor')
+    expect(prompt).toContain('PRESENTATIONS AND TALKS')
+    expect(prompt).toContain('5,000+')
+  })
+
+  it('does not reveal a job search', () => {
+    const prompt = buildSystemPrompt()
+    expect(prompt).toContain('looking for a new job')
+    expect(prompt).not.toMatch(/open to (TPM|new) roles/i)
+  })
 })

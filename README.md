@@ -1,6 +1,6 @@
 # Moshe Sedero - Personal Website
 
-Personal professional portfolio website for TPM/TPgM job search, featuring an AI chatbot assistant that answers recruiter questions about my background and experience.
+Personal professional portfolio website with an AI assistant that answers questions about my background and experience, in the visitor's language.
 
 **Live site:** [moshesedero.vercel.app](https://moshesedero.vercel.app)
 
@@ -14,7 +14,8 @@ Personal professional portfolio website for TPM/TPgM job search, featuring an AI
 - **Rate limiting** - 20 requests/hour per IP (in-memory, best effort: each serverless instance keeps its own count)
 - **Input validation** - zod schema for chat requests (user/assistant roles only, length limits) and friendly error messages in the chat UI
 - **Streaming responses** - real-time text display via Vercel AI SDK
-- **Chat entry points** - nav button and a hero link to /assistant
+- **Chat entry points** - nav button, hero link, and starter questions in the Projects section (`/assistant?q=...`)
+- **Eval** - `npm run eval:chat` runs golden questions against a deployment (see CLAUDE.md)
 - **Downloadable CV** - `/cv.pdf`
 - **SEO** - OpenGraph, Twitter card, robots.txt, sitemap.xml, JSON-LD Person data
 - **Analytics** - Vercel Analytics

@@ -1,5 +1,6 @@
 import ReactMarkdown from "react-markdown"
 import type { UIMessage } from "ai"
+import { chatCopy } from "@/data/chat"
 
 interface ChatMessageProps {
   message: UIMessage
@@ -18,14 +19,24 @@ export function ChatMessage({ message }: ChatMessageProps) {
   if (!isUser && !text) return null
 
   return (
-    <div className={`flex ${isUser ? "justify-end" : "justify-start"}`}>
+    <div className={`flex gap-3 ${isUser ? "justify-end" : "justify-start"}`}>
+      {!isUser && (
+        <span
+          aria-hidden
+          className="grid place-items-center w-7 h-7 flex-shrink-0 rounded-lg border border-[var(--accent-60)] font-mono text-[10px] font-bold text-[var(--accent)]"
+        >
+          AI
+        </span>
+      )}
       <div
-        className={`max-w-[80%] rounded-lg px-4 py-3 text-sm leading-relaxed ${
+        dir="auto"
+        className={`max-w-[85%] sm:max-w-[80%] rounded-2xl px-4 py-3 text-sm leading-relaxed ${
           isUser
-            ? "bg-[var(--accent)] text-[var(--accent-foreground)]"
-            : "bg-[var(--card)] border border-[var(--border)] text-[var(--foreground)]"
+            ? "rounded-br-md bg-[var(--accent)] text-[var(--accent-foreground)]"
+            : "rounded-tl-md bg-[var(--card)] border border-[var(--border)] text-[var(--foreground)]"
         }`}
       >
+        <span className="sr-only">{isUser ? "You: " : `${chatCopy.assistantName}: `}</span>
         {isUser ? (
           <p>{text}</p>
         ) : (

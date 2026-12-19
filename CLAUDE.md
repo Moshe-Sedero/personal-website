@@ -45,6 +45,9 @@ npm run build
 ```
 A clean build with no TypeScript errors is required before pushing.
 
+## Chatbot Eval
+`npm run eval:chat` (with `BASE_URL=<deployment url>`) runs ~15 golden questions against `/api/chat` and checks the answers. Run it by hand after changing `src/lib/system-prompt.ts` or `src/data/`; it uses one Groq request per question.
+
 ## Content Update Workflow
 All visible website text comes from `src/data/` files.
 The chatbot automatically picks up any changes to those files - no separate update needed.

@@ -1,15 +1,22 @@
 import { profile } from "./profile"
 
 export const chatCopy = {
+  assistantName: "Moshe's AI assistant",
+  heroTitle: "Interview my AI",
+  heroBody:
+    "Ask about Moshe's experience, projects and skills, in any language. Answers come only from the content of this site.",
+  disclaimer: "AI-generated answers can be wrong. For anything important, email Moshe.",
+  inputPlaceholder: "Ask about Moshe's experience...",
+  sendLabel: "Send message",
   errorTitle: "The assistant is unavailable right now.",
   errorRateLimited: "Too many questions in a short time. Please try again in a few minutes.",
   errorFallback: `You can still reach Moshe directly at ${profile.email}.`,
   retry: "Try again",
   // Starter questions on the assistant page and in the Projects bento tile
   suggestedPrompts: [
-    "What's Moshe's experience in AV/ADAS?",
-    "What cloud projects has he led?",
-    "Tell me about his Gen AI background",
-    "How can I contact Moshe?",
+    "What did Moshe deliver at GM?",
+    "How does he work with stakeholders and vendors?",
+    "What's his background in space systems?",
+    "How is he using AI in his work?",
   ],
 } as const

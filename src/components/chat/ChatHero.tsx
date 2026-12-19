@@ -1,3 +1,4 @@
+import Image from "next/image"
 import { chatCopy } from "@/data/chat"
 
 interface ChatHeroProps {
@@ -6,27 +7,36 @@ interface ChatHeroProps {
 
 export function ChatHero({ onPromptClick }: ChatHeroProps) {
   return (
-    <div className="flex flex-col items-center justify-center min-h-[40vh] text-center space-y-8 px-4">
-      <div className="space-y-3">
-        <h1 className="text-2xl sm:text-3xl font-bold">
-          Ask me anything about Moshe
-        </h1>
-        <p className="text-[var(--muted)] text-sm max-w-md">
-          I&apos;m Moshe&apos;s AI assistant. I can answer questions about his
-          background, experience, and skills.
-        </p>
+    <div className="flex-1 min-h-0 overflow-y-auto">
+    <div className="min-h-full flex flex-col items-center justify-center text-center gap-6 sm:gap-8 px-4 py-6 sm:py-10">
+      <div className="space-y-3 sm:space-y-4 flex flex-col items-center">
+        <span className="relative w-12 h-12 sm:w-16 sm:h-16">
+          <Image
+            src="/Small-sized-Moshe_Sedero_Profile_Picture.png"
+            alt=""
+            fill
+            sizes="64px"
+            className="rounded-full object-cover ring-2 ring-[var(--accent-60)]"
+            priority
+          />
+        </span>
+        <p className="font-mono text-xs tracking-widest uppercase text-[var(--accent)]">{chatCopy.assistantName}</p>
+        <h1 className="text-3xl sm:text-4xl font-bold tracking-tight">{chatCopy.heroTitle}</h1>
+        <p className="text-[var(--muted)] text-sm sm:text-base max-w-md">{chatCopy.heroBody}</p>
       </div>
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 w-full max-w-lg">
         {chatCopy.suggestedPrompts.map((prompt) => (
           <button
             key={prompt}
+            type="button"
             onClick={() => onPromptClick(prompt)}
-            className="text-left text-sm px-4 py-3 rounded-lg border border-[var(--border)] bg-[var(--card)] text-[var(--muted)] hover:text-[var(--foreground)] hover:border-[var(--accent)] transition-colors"
+            className="spotlight-card text-left text-sm px-4 py-2.5 sm:py-3 rounded-lg text-[var(--muted)] hover:text-[var(--foreground)] transition-colors"
           >
             {prompt}
           </button>
         ))}
       </div>
+    </div>
     </div>
   )
 }
