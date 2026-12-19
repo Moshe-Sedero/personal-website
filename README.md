@@ -18,6 +18,7 @@ Personal professional portfolio website with an AI assistant that answers questi
 - **Eval** - `npm run eval:chat` runs golden questions against a deployment (see CLAUDE.md)
 - **Downloadable CV** - `/cv.pdf`
 - **SEO** - OpenGraph, Twitter card, robots.txt, sitemap.xml, JSON-LD Person data
+- **Machine-readable** - `/llms.txt`, `/cv.md` and `/resume.json` (JSON Resume), generated from `src/data`
 - **Analytics** - Vercel Analytics
 
 ---
