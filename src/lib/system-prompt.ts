@@ -4,6 +4,7 @@ import { skills } from "@/data/skills"
 import { projects, proofStats, siteProject } from "@/data/projects"
 import { education } from "@/data/education"
 import { presentations } from "@/data/presentations"
+import { publishedCaseStudies } from "@/data/case-studies"
 
 export function buildSystemPrompt(): string {
   const experienceText = experience
@@ -69,6 +70,16 @@ ${siteProject.name} (built with ${siteProject.builtWith}):
   ${siteProject.description}
   Tech: ${siteProject.techStack.join(", ")}
   GitHub: ${siteProject.githubUrl}
+
+--- CASE STUDIES (on the site at /work/<slug>) ---
+${publishedCaseStudies.map((c) => [
+  `${c.title} (${c.period}, role: ${c.role}) - /work/${c.slug}`,
+  `  ${c.summary}`,
+  ...c.context.map((x) => `  Context: ${x}`),
+  ...c.risks.map((r) => `  Risk: ${r.risk} Mitigation: ${r.mitigation}`),
+  ...c.decisions.map((d) => `  Decision: ${d.decision} Why: ${d.why}`),
+  ...c.outcomes.map((o) => `  Outcome: ${o.value ? `${o.value} ` : ""}${o.label}`),
+].join("\n")).join("\n\n")}
 
 --- PRESENTATIONS AND TALKS ---
 ${presentations.map((p) => `${p.title}${p.date ? ` (${p.date})` : ""} - audience: ${p.audience}\n  ${p.description}\n  Topics: ${p.topics.join(", ")}`).join("\n\n")}

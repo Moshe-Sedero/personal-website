@@ -15,7 +15,7 @@ Personal portfolio site for Moshe Sedero with an integrated AI chatbot assistant
 - Hero animation: plain WebGL in `src/components/HeroCanvas.tsx` (no 3D library)
 
 ## Key File Paths
-- **All site content (edit here for copy changes):** `src/data/` - profile.ts (also hero stats and story, hero/contact/section copy, nav, SEO strings), chat.ts (also starter questions), diagrams.ts, skill-icons.ts, experience.ts, skills.ts, projects.ts, presentations.ts, education.ts
+- **All site content (edit here for copy changes):** `src/data/` - profile.ts (also hero stats and story, hero/contact/section copy, nav, SEO strings), chat.ts (also starter questions), diagrams.ts, skill-icons.ts, case-studies.ts (pages at /work/[slug]; only status "published" is routed), experience.ts, skills.ts, projects.ts, presentations.ts, education.ts
 - **Chatbot knowledge base:** `src/lib/system-prompt.ts` (reads from data/ files automatically)
 - **Page layout and section order:** `src/app/page.tsx`
 - **Global styles + CSS variables:** `src/app/globals.css`

@@ -5,6 +5,7 @@ import { skills } from "@/data/skills"
 import { projects, siteProject } from "@/data/projects"
 import { education } from "@/data/education"
 import { presentations } from "@/data/presentations"
+import { publishedCaseStudies } from "@/data/case-studies"
 
 const years = (period: string) => period.match(/\d{4}/g) ?? []
 
@@ -41,6 +42,10 @@ export function buildCvMarkdown(): string {
   lines.push("", "## Projects", "")
   lines.push(`- **${siteProject.name}** - ${siteProject.description} (${siteProject.githubUrl})`)
   for (const p of projects) lines.push(`- **${p.name}** - ${p.description}${p.githubUrl ? ` (${p.githubUrl})` : ""}`)
+  if (publishedCaseStudies.length) {
+    lines.push("", "## Case studies", "")
+    for (const c of publishedCaseStudies) lines.push(`- **${c.title}** (${c.period}) - ${c.summary} (${siteUrl}/work/${c.slug})`)
+  }
   lines.push("", "## Presentations", "")
   for (const p of presentations) lines.push(`- **${p.title}**${p.date ? ` (${p.date})` : ""} - ${p.description}`)
   lines.push("", "## Education", "")
@@ -61,6 +66,10 @@ ${profile.tagline}
 - [CV in Markdown](${siteUrl}/cv.md): full experience, skills, projects, talks and education
 - [JSON Resume](${siteUrl}/resume.json): the same data in the JSON Resume schema
 - [CV (PDF)](${siteUrl}${profile.cvPath}): printable CV
+
+## Case studies
+
+${publishedCaseStudies.map((c) => `- [${c.title}](${siteUrl}/work/${c.slug}): ${c.summary}`).join("\n")}
 
 ## Ask
 

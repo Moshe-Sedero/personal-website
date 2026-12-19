@@ -1,10 +1,10 @@
 // Flow diagrams that replace the AI-generated images in Experience.
 // Each step has an icon key (mapped to a lucide icon in FlowDiagram) and a short label.
 
-export type DiagramKind = "pipeline" | "simulation" | "orbit"
+export type DiagramKind = "pipeline" | "simulation" | "orbit" | "delivery"
 
 export interface DiagramStep {
-  icon: "requests" | "compute" | "sensor" | "datasets" | "teams" | "vendor" | "release" | "cloud" | "telemetry" | "analysis" | "plan" | "uplink"
+  icon: "requests" | "compute" | "sensor" | "datasets" | "teams" | "vendor" | "release" | "cloud" | "telemetry" | "analysis" | "plan" | "uplink" | "review" | "build" | "preview" | "approve"
   label: string
 }
 
@@ -35,6 +35,16 @@ export const diagrams: Record<DiagramKind, { title: string; steps: DiagramStep[]
       { icon: "analysis", label: "Analysis and anomaly response" },
       { icon: "plan", label: "Maneuver and command planning" },
       { icon: "uplink", label: "Uplink to the satellite" },
+    ],
+  },
+  delivery: {
+    title: "How this site was delivered",
+    steps: [
+      { icon: "review", label: "Four AI reviewer roles" },
+      { icon: "plan", label: "Phased plan, owner approval" },
+      { icon: "build", label: "Build with Claude Code" },
+      { icon: "preview", label: "CI and a preview per phase" },
+      { icon: "approve", label: "Owner signs off, then merge" },
     ],
   },
 }

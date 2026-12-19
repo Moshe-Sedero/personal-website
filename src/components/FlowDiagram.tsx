@@ -1,4 +1,4 @@
-import { Activity, ClipboardList, Cloud, Cpu, Database, Handshake, PackageCheck, Radar, Route, Satellite, SatelliteDish, Users } from "lucide-react"
+import { Activity, BadgeCheck, ClipboardList, Cloud, Cpu, Database, Eye, Handshake, MessagesSquare, PackageCheck, Radar, Route, Satellite, SatelliteDish, SquareCode, Users } from "lucide-react"
 import { diagrams, type DiagramKind, type DiagramStep } from "@/data/diagrams"
 
 const ICONS: Record<DiagramStep["icon"], typeof Cpu> = {
@@ -14,6 +14,10 @@ const ICONS: Record<DiagramStep["icon"], typeof Cpu> = {
   analysis: Activity,
   plan: Route,
   uplink: Satellite,
+  review: MessagesSquare,
+  build: SquareCode,
+  preview: Eye,
+  approve: BadgeCheck,
 }
 
 // A left-to-right flow (top-to-bottom on phones) drawn with HTML and lucide glyphs, so it
