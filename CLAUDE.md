@@ -36,6 +36,7 @@ Personal portfolio site for Moshe Sedero with an integrated AI chatbot assistant
 - **.spotlight-card** (globals.css + `SpotlightTracker`) - card with a pointer-following accent glow (replaced TiltCard)
 - **FlowDiagram** (`src/components/FlowDiagram.tsx`) - step diagrams used in Experience; steps in `src/data/diagrams.ts`
 - **HeroCanvas** - scroll-driven particle story; chapters in `heroStory` (profile.ts), stages marked with `data-hero-stage`
+- **TransitionLink / ViewTransitions** (`src/components/ViewTransitions.tsx`) - browser View Transitions on client navigation (no experimental React); give matching elements the same `viewTransitionName` from `src/lib/view-transition-names.ts`
 - **AnimatedSection** (`src/components/AnimatedSection.tsx`) - scroll-in fade wrapper
 
 ## Verification Command

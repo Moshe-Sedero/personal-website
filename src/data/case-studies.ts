@@ -19,6 +19,8 @@ export interface CaseStudy {
   outcomes: { value?: string; label: string }[]
   differently: string[]
   diagram?: DiagramKind
+  // Header image; shares a view transition with the project tile that links here
+  image?: string
   links?: { label: string; href: string }[]
 }
 
@@ -112,6 +114,7 @@ export const caseStudies: CaseStudy[] = [
       "Write the case studies first: they decide what the rest of the site needs to prove.",
     ],
     diagram: "delivery",
+    image: "/site-preview.webp",
     links: [{ label: "Source on GitHub", href: "https://github.com/Moshe-Sedero/personal-website" }],
   },
 ]

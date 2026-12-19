@@ -3,6 +3,7 @@ import { Geist, Geist_Mono } from "next/font/google"
 import { Analytics } from "@vercel/analytics/react"
 import { MotionProvider } from "@/components/MotionProvider"
 import { SpotlightTracker } from "@/components/SpotlightTracker"
+import { ViewTransitions } from "@/components/ViewTransitions"
 import { profile, siteUrl, seo } from "@/data/profile"
 import "./globals.css"
 
@@ -49,7 +50,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd) }}
         />
-        <MotionProvider>{children}</MotionProvider>
+        <ViewTransitions>
+          <MotionProvider>{children}</MotionProvider>
+        </ViewTransitions>
         <SpotlightTracker />
         <Analytics />
       </body>

@@ -4,7 +4,10 @@ import { notFound } from "next/navigation"
 import { ArrowLeft, Mail, MessageSquare } from "lucide-react"
 import { Navbar } from "@/components/Navbar"
 import { Footer } from "@/components/Footer"
+import Image from "next/image"
 import { FlowDiagram } from "@/components/FlowDiagram"
+import { TransitionLink } from "@/components/ViewTransitions"
+import { vtName } from "@/lib/view-transition-names"
 import { caseStudyCopy as copy, getCaseStudy, publishedCaseStudies } from "@/data/case-studies"
 import { profile } from "@/data/profile"
 
@@ -58,13 +61,13 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ slug
     <>
       <Navbar />
       <main id="main" className="max-w-5xl mx-auto px-4 sm:px-6 pt-28 sm:pt-36 pb-10">
-        <Link href="/#projects" className="inline-flex items-center gap-2 text-sm text-[var(--muted)] hover:text-[var(--foreground)] transition-colors">
+        <TransitionLink href="/#projects" className="inline-flex items-center gap-2 text-sm text-[var(--muted)] hover:text-[var(--foreground)] transition-colors">
           <ArrowLeft size={15} aria-hidden /> {copy.back}
-        </Link>
+        </TransitionLink>
 
         <header className="mt-8 mb-12 space-y-5">
           <p className="font-mono text-xs tracking-widest uppercase text-[var(--accent)]">{copy.eyebrow}</p>
-          <h1 className="text-4xl sm:text-6xl font-extrabold tracking-tight leading-[1.05] text-[var(--foreground)]">{study.title}</h1>
+<h1 className="text-4xl sm:text-6xl font-extrabold tracking-tight leading-[1.05] text-[var(--foreground)]">{study.title}</h1>
           <p className="text-lg sm:text-xl text-[var(--muted)] leading-relaxed max-w-3xl">{study.summary}</p>
           <dl className="flex flex-wrap gap-x-10 gap-y-3 pt-2">
             <div>
@@ -82,6 +85,15 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ slug
             ))}
           </ul>
         </header>
+
+        {study.image && (
+          <div
+            className="relative aspect-[16/7] w-full mb-10 rounded-2xl overflow-hidden border border-[var(--border)]"
+            style={{ viewTransitionName: vtName.image(study.slug) }}
+          >
+            <Image src={study.image} alt="" fill priority sizes="(max-width: 1024px) 100vw, 976px" className="object-cover object-left-top" />
+          </div>
+        )}
 
         {study.diagram && (
           <div className="mb-10">

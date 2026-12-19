@@ -149,3 +149,20 @@ html {
 @keyframes flow-dash {
   to { background-position: 16px 0; }
 }
+
+/* View transitions between a project tile and its case study (see ViewTransitions.tsx) */
+::view-transition-group(*) {
+  animation-duration: 0.45s;
+  animation-timing-function: cubic-bezier(0.2, 0, 0, 1);
+}
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 0.3s;
+}
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+  }
+}

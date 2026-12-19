@@ -6,6 +6,8 @@ import { sectionCopy } from "@/data/profile"
 import { chatCopy } from "@/data/chat"
 import { caseStudyCopy, getCaseStudy } from "@/data/case-studies"
 import { SectionHeading } from "@/components/SectionHeading"
+import { TransitionLink } from "@/components/ViewTransitions"
+import { vtName } from "@/lib/view-transition-names"
 
 function Chips({ items }: { items: readonly string[] }) {
   return (
@@ -48,7 +50,10 @@ export function Projects() {
       <SectionHeading index={2} {...sectionCopy.projects} />
       <div className="grid gap-4 lg:grid-cols-3">
         <article className="spotlight-card rounded-2xl overflow-hidden lg:col-span-2 lg:row-span-2 flex flex-col">
-          <div className="relative aspect-[16/7] w-full border-b border-[var(--border)]">
+          <div
+            className="relative aspect-[16/7] w-full border-b border-[var(--border)]"
+            style={study ? { viewTransitionName: vtName.image(study.slug) } : undefined}
+          >
             <Image src={siteProject.imageUrl} alt="" fill sizes="(max-width: 1024px) 100vw, 680px" className="object-cover object-left-top" />
           </div>
           <div className="p-6 flex-1 flex flex-col gap-5">
@@ -78,12 +83,12 @@ export function Projects() {
               <Chips items={siteProject.techStack} />
               <div className="flex flex-wrap gap-3">
                 {study && (
-                  <Link
+                  <TransitionLink
                     href={`/work/${study.slug}`}
                     className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-[var(--accent)] text-[var(--accent-foreground)] text-sm font-semibold hover:opacity-90 transition-opacity"
                   >
                     {caseStudyCopy.readCta} <ArrowRight size={15} aria-hidden />
-                  </Link>
+                  </TransitionLink>
                 )}
                 <Link href="/assistant" className={linkClass}>
                   <MessageSquare size={15} aria-hidden /> {siteProject.assistantCta}
