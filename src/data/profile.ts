@@ -33,7 +33,6 @@ export const heroStats = [
 ] as const
 
 export const heroCopy = {
-  status: "Open to TPM roles",
   primaryCta: "Get in touch",
   secondaryCta: "Download CV",
   chatCta: "Interview my AI",
@@ -41,7 +40,7 @@ export const heroCopy = {
 
 export const contactCopy = {
   title: "Let's talk",
-  body: "Looking for my next Technical Program Manager role. The fastest way to reach me is email.",
+  body: "Happy to talk program management, space and autonomous systems, or applied AI. The fastest way to reach me is email.",
   emailCta: "Email me",
   linkedinCta: "LinkedIn",
   cvCta: "Download CV",

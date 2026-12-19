@@ -8,8 +8,8 @@ export function Hero() {
     <section className="min-h-[90svh] flex flex-col justify-center max-w-5xl mx-auto px-4 sm:px-6 pt-24 sm:pt-32 pb-12">
       <div className="flex flex-col lg:flex-row lg:items-center gap-8 lg:gap-16">
         <div className="flex-1 space-y-6">
-          <div className="flex items-center gap-4">
-            <div className="relative w-16 h-16 sm:w-20 sm:h-20 lg:hidden flex-shrink-0">
+          <div className="lg:hidden">
+            <div className="relative w-16 h-16 sm:w-20 sm:h-20 flex-shrink-0">
               <Image
                 src="/Moshe-Hero-Profile-Picture.png"
                 alt={profile.name}
@@ -19,10 +19,6 @@ export function Hero() {
                 priority
               />
             </div>
-            <span className="inline-flex items-center gap-2 rounded-full border border-[var(--border)] px-3 py-1 font-mono text-xs text-[var(--muted)]">
-              <span className="h-2 w-2 rounded-full bg-[var(--accent)] motion-safe:animate-pulse" aria-hidden />
-              {heroCopy.status}
-            </span>
           </div>
 
           <h1 className="space-y-3">
