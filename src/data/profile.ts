@@ -95,3 +95,28 @@ export const navLinks = [
   { label: "About", href: "/#about" },
   { label: "Contact", href: "/#contact" },
 ] as const
+
+// Navbar buttons and the command menu (Cmd/Ctrl+K)
+export const navCopy = {
+  chat: "Chat",
+  search: "Search the site",
+  menu: "Toggle menu",
+} as const
+
+export const paletteCopy = {
+  label: "Command menu",
+  placeholder: "Jump to a section, or ask my AI...",
+  empty: "Nothing on the site matches. Ask my AI instead:",
+  askPrefix: "Ask my AI:",
+  hint: "Enter to open, Esc to close",
+  groups: {
+    navigate: "Go to",
+    work: "Case studies",
+    ask: "Ask my AI",
+    contact: "Contact and files",
+  },
+  home: "Home",
+  assistant: "Chat with my AI (full page)",
+  cvPdf: "Download CV (PDF)",
+  cvMarkdown: "CV as plain text",
+} as const

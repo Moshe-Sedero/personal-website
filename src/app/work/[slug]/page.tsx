@@ -1,5 +1,4 @@
 import type { Metadata } from "next"
-import Link from "next/link"
 import { notFound } from "next/navigation"
 import { ArrowLeft, Mail, MessageSquare } from "lucide-react"
 import { Navbar } from "@/components/Navbar"
@@ -7,6 +6,7 @@ import { Footer } from "@/components/Footer"
 import Image from "next/image"
 import { FlowDiagram } from "@/components/FlowDiagram"
 import { TransitionLink } from "@/components/ViewTransitions"
+import { ChatLink } from "@/components/chat/ChatLink"
 import { vtName } from "@/lib/view-transition-names"
 import { caseStudyCopy as copy, getCaseStudy, publishedCaseStudies } from "@/data/case-studies"
 import { profile } from "@/data/profile"
@@ -172,12 +172,12 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ slug
             >
               <Mail size={16} aria-hidden /> {copy.contactCta}
             </a>
-            <Link
-              href={`/assistant?q=${encodeURIComponent(`Tell me about "${study.title}"`)}`}
+            <ChatLink
+              question={`Tell me about "${study.title}"`}
               className="inline-flex items-center gap-2 px-5 py-3 rounded-lg border border-[var(--border)] text-sm text-[var(--foreground)] hover:border-[var(--accent)] transition-colors"
             >
               <MessageSquare size={16} aria-hidden /> {copy.assistantCta}
-            </Link>
+            </ChatLink>
           </div>
         </aside>
       </main>

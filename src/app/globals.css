@@ -166,3 +166,58 @@ html {
     animation: none !important;
   }
 }
+
+/* Chat drawer: a native modal <dialog> pinned to the right; a full-screen sheet on phones */
+.chat-drawer {
+  position: fixed;
+  inset: 0 0 0 auto;
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  max-width: 28rem;
+  height: 100dvh;
+  max-height: none;
+  border: 0;
+  border-left: 1px solid var(--border);
+  background: var(--background);
+  color: var(--foreground);
+}
+.chat-drawer::backdrop {
+  background: color-mix(in srgb, var(--background) 70%, transparent);
+  backdrop-filter: blur(2px);
+}
+.chat-drawer[open] {
+  animation: drawer-in 220ms ease-out;
+}
+@keyframes drawer-in {
+  from { transform: translateX(100%); }
+}
+
+/* Command menu: a native modal <dialog> near the top of the screen */
+.command-palette {
+  margin: 12vh auto auto;
+  padding: 0;
+  width: calc(100% - 2rem);
+  max-width: 36rem;
+  border: 1px solid var(--border);
+  border-radius: 0.75rem;
+  background: var(--card);
+  color: var(--foreground);
+}
+.command-palette::backdrop {
+  background: color-mix(in srgb, var(--background) 70%, transparent);
+  backdrop-filter: blur(2px);
+}
+.command-palette[open] {
+  animation: palette-in 150ms ease-out;
+}
+@keyframes palette-in {
+  from { opacity: 0; transform: translateY(-6px) scale(0.98); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .chat-drawer[open],
+  .command-palette[open] {
+    animation: none;
+  }
+}

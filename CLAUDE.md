@@ -38,6 +38,8 @@ Personal portfolio site for Moshe Sedero with an integrated AI chatbot assistant
 - **HeroCanvas** - scroll-driven particle story; chapters in `heroStory` (profile.ts), stages marked with `data-hero-stage`
 - **TransitionLink / ViewTransitions** (`src/components/ViewTransitions.tsx`) - browser View Transitions on client navigation (no experimental React); give matching elements the same `viewTransitionName` from `src/lib/view-transition-names.ts`
 - **AnimatedSection** (`src/components/AnimatedSection.tsx`) - scroll-in fade wrapper
+- **ChatDrawer / ChatLink** (`src/components/chat/`) - links to /assistant use `ChatLink`, which opens the chat in a side drawer (lazy-loaded) and falls back to the page; drawer and page share one conversation (`chat-store.ts`)
+- **CommandPalette** (`src/components/CommandPalette.tsx`) - Cmd/Ctrl+K menu; items built on the server in `src/lib/command-items.ts`, copy in `paletteCopy` (profile.ts)
 
 ## Verification Command
 Always run before committing:
@@ -62,7 +64,7 @@ Never hardcode content in components - always put it in the data files.
 
 ## Current Section Order (page.tsx)
 Hero - Experience - Projects - Skills - About - Presentations - Education - Contact - Footer
-(The chat is reached from the nav and the hero; there is no floating button or TalkToAI block.)
+(The chat opens in a drawer from the nav, the hero, Projects, case studies and the Cmd/Ctrl+K menu; /assistant is the full page. There is no floating button.)
 
 ## Pending / Known Deferrals
 - Contact form (not yet implemented - links only for now)

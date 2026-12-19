@@ -3,9 +3,13 @@ import { chatCopy } from "@/data/chat"
 
 interface ChatHeroProps {
   onPromptClick: (prompt: string) => void
+  headingLevel?: "h1" | "h2"
+  /** Narrow layout for the drawer: one column of prompts. */
+  compact?: boolean
 }
 
-export function ChatHero({ onPromptClick }: ChatHeroProps) {
+export function ChatHero({ onPromptClick, headingLevel = "h1", compact = false }: ChatHeroProps) {
+  const Heading = headingLevel
   return (
     <div className="flex-1 min-h-0 overflow-y-auto">
     <div className="min-h-full flex flex-col items-center justify-center text-center gap-6 sm:gap-8 px-4 py-6 sm:py-10">
@@ -21,10 +25,10 @@ export function ChatHero({ onPromptClick }: ChatHeroProps) {
           />
         </span>
         <p className="font-mono text-xs tracking-widest uppercase text-[var(--accent)]">{chatCopy.assistantName}</p>
-        <h1 className="text-3xl sm:text-4xl font-bold tracking-tight">{chatCopy.heroTitle}</h1>
+        <Heading className={`${compact ? "text-2xl" : "text-3xl sm:text-4xl"} font-bold tracking-tight`}>{chatCopy.heroTitle}</Heading>
         <p className="text-[var(--muted)] text-sm sm:text-base max-w-md">{chatCopy.heroBody}</p>
       </div>
-      <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 w-full max-w-lg">
+      <div className={`grid grid-cols-1 ${compact ? "" : "sm:grid-cols-2"} gap-3 w-full max-w-lg`}>
         {chatCopy.suggestedPrompts.map((prompt) => (
           <button
             key={prompt}

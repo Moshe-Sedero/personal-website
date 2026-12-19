@@ -1,8 +1,8 @@
-import Link from "next/link"
 import Image from "next/image"
 import { ArrowRight, Download, MessageSquare } from "lucide-react"
 import { profile, heroStats, heroCopy, heroStory } from "@/data/profile"
 import { HeroCanvas } from "@/components/HeroCanvas"
+import { ChatLink } from "@/components/chat/ChatLink"
 
 // The hero text and three story chapters scroll over a sticky WebGL canvas.
 // Without JavaScript or WebGL the page reads the same, over a static glow.
@@ -71,13 +71,12 @@ export function Hero() {
                 <Download size={16} aria-hidden />
                 {heroCopy.secondaryCta}
               </a>
-              <Link
-                href="/assistant"
+              <ChatLink
                 className="inline-flex items-center gap-2 px-3 py-3 text-sm text-[var(--muted)] hover:text-[var(--foreground)] transition-colors"
               >
                 <MessageSquare size={16} aria-hidden />
                 {heroCopy.chatCta}
-              </Link>
+              </ChatLink>
             </div>
           </div>
         </div>

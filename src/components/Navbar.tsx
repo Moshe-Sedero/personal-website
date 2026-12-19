@@ -1,13 +1,22 @@
 "use client"
 
 import Link from "next/link"
-import { useState } from "react"
-import { Menu, X } from "lucide-react"
-import { profile, navLinks } from "@/data/profile"
-
+import { useEffect, useState } from "react"
+import { Menu, Search, X } from "lucide-react"
+import { profile, navLinks, navCopy } from "@/data/profile"
+import { ChatLink } from "@/components/chat/ChatLink"
+import { requestPalette } from "@/lib/chat-events"
 
 export function Navbar() {
   const [mobileOpen, setMobileOpen] = useState(false)
+  const [shortcut, setShortcut] = useState("Ctrl K")
+
+  // Shown after mount so the server and client render the same text first.
+  useEffect(() => {
+    if (/Mac|iPhone|iPad/.test(navigator.platform)) setShortcut("⌘K")
+  }, [])
+
+  const chatClass = "text-sm px-3 py-1.5 rounded-md bg-[var(--accent)] text-[var(--accent-foreground)] hover:opacity-90 transition-colors"
 
   return (
     <nav className="fixed top-0 w-full z-50 border-b border-[var(--border)] bg-[var(--background)]/80 backdrop-blur-sm">
@@ -33,23 +42,33 @@ export function Navbar() {
               {link.label}
             </Link>
           ))}
-          <Link
-            href="/assistant"
-            className="text-sm px-3 py-1.5 rounded-md bg-[var(--accent)] text-[var(--accent-foreground)] hover:opacity-90 transition-colors"
+          <button
+            type="button"
+            onClick={requestPalette}
+            className="inline-flex items-center gap-2 text-sm text-[var(--muted)] hover:text-[var(--foreground)] transition-colors"
+            aria-label={navCopy.search}
+            title={navCopy.search}
           >
-            Chat ↗
-          </Link>
+            <Search size={15} aria-hidden />
+            <kbd className="font-mono text-[11px] px-1.5 py-0.5 rounded border border-[var(--border)]">{shortcut}</kbd>
+          </button>
+          <ChatLink className={chatClass}>{navCopy.chat}</ChatLink>
         </div>
 
-        {/* Mobile menu button */}
-        <button
-          className="md:hidden text-[var(--muted)]"
-          onClick={() => setMobileOpen(!mobileOpen)}
-          aria-label="Toggle menu"
-          aria-expanded={mobileOpen}
-        >
-          {mobileOpen ? <X size={20} /> : <Menu size={20} />}
-        </button>
+        {/* Mobile buttons */}
+        <div className="md:hidden flex items-center gap-4 text-[var(--muted)]">
+          <button type="button" onClick={requestPalette} aria-label={navCopy.search}>
+            <Search size={19} aria-hidden />
+          </button>
+          <button
+            type="button"
+            onClick={() => setMobileOpen(!mobileOpen)}
+            aria-label={navCopy.menu}
+            aria-expanded={mobileOpen}
+          >
+            {mobileOpen ? <X size={20} aria-hidden /> : <Menu size={20} aria-hidden />}
+          </button>
+        </div>
       </div>
 
       {/* Mobile menu */}
@@ -65,13 +84,9 @@ export function Navbar() {
               {link.label}
             </Link>
           ))}
-          <Link
-            href="/assistant"
-            className="text-sm px-3 py-1.5 rounded-md bg-[var(--accent)] text-[var(--accent-foreground)] text-center"
-            onClick={() => setMobileOpen(false)}
-          >
-            Chat ↗
-          </Link>
+          <ChatLink className={`${chatClass} text-center`} onOpen={() => setMobileOpen(false)}>
+            {navCopy.chat}
+          </ChatLink>
         </div>
       )}
     </nav>

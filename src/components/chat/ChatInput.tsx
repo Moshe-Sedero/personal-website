@@ -9,10 +9,11 @@ interface ChatInputProps {
   onPromptClick: (prompt: string) => void
   isLoading: boolean
   showPrompts: boolean
+  autoFocus?: boolean
 }
 
 // Pinned to the bottom; respects the phone's home-indicator area (safe-area inset).
-export function ChatInput({ input, onChange, onSubmit, onPromptClick, isLoading, showPrompts }: ChatInputProps) {
+export function ChatInput({ input, onChange, onSubmit, onPromptClick, isLoading, showPrompts, autoFocus }: ChatInputProps) {
   return (
     <div className="border-t border-[var(--border)] bg-[var(--background)] px-4 pt-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] space-y-2">
       {showPrompts && (
@@ -38,6 +39,7 @@ export function ChatInput({ input, onChange, onSubmit, onPromptClick, isLoading,
           aria-label={chatCopy.inputPlaceholder}
           maxLength={500}
           enterKeyHint="send"
+          autoFocus={autoFocus}
           className="flex-1 min-w-0 bg-[var(--card)] border border-[var(--border)] rounded-lg px-4 py-3 text-base sm:text-sm text-[var(--foreground)] placeholder:text-[var(--muted)] focus:outline-none focus:border-[var(--accent)] transition-colors"
         />
         <button

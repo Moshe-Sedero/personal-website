@@ -4,6 +4,9 @@ import { Analytics } from "@vercel/analytics/react"
 import { MotionProvider } from "@/components/MotionProvider"
 import { SpotlightTracker } from "@/components/SpotlightTracker"
 import { ViewTransitions } from "@/components/ViewTransitions"
+import { CommandPalette } from "@/components/CommandPalette"
+import { ChatDrawer } from "@/components/chat/ChatDrawer"
+import { buildCommandItems } from "@/lib/command-items"
 import { profile, siteUrl, seo } from "@/data/profile"
 import "./globals.css"
 
@@ -52,6 +55,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         />
         <ViewTransitions>
           <MotionProvider>{children}</MotionProvider>
+          <CommandPalette items={buildCommandItems()} />
+          <ChatDrawer />
         </ViewTransitions>
         <SpotlightTracker />
         <Analytics />

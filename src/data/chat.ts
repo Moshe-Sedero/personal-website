@@ -12,6 +12,11 @@ export const chatCopy = {
   errorRateLimited: "Too many questions in a short time. Please try again in a few minutes.",
   errorFallback: `You can still reach Moshe directly at ${profile.email}.`,
   retry: "Try again",
+  // The side drawer that opens the chat from any page
+  drawerLabel: "Chat with Moshe's AI",
+  drawerFullPage: "Open the chat as a full page",
+  drawerClose: "Close chat",
+  drawerLoading: "Loading the chat...",
   // Starter questions on the assistant page and in the Projects bento tile
   suggestedPrompts: [
     "What did Moshe deliver at GM?",

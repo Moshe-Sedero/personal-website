@@ -1,5 +1,4 @@
 import Image from "next/image"
-import Link from "next/link"
 import { ArrowRight, ArrowUpRight, Code2, ExternalLink, MessageSquare } from "lucide-react"
 import { projects, proofStats, siteProject } from "@/data/projects"
 import { sectionCopy } from "@/data/profile"
@@ -7,6 +6,7 @@ import { chatCopy } from "@/data/chat"
 import { caseStudyCopy, getCaseStudy } from "@/data/case-studies"
 import { SectionHeading } from "@/components/SectionHeading"
 import { TransitionLink } from "@/components/ViewTransitions"
+import { ChatLink } from "@/components/chat/ChatLink"
 import { vtName } from "@/lib/view-transition-names"
 
 function Chips({ items }: { items: readonly string[] }) {
@@ -68,13 +68,13 @@ export function Projects() {
               <ul className="grid sm:grid-cols-3 gap-2">
                 {chatCopy.suggestedPrompts.slice(0, 3).map((q) => (
                   <li key={q}>
-                    <Link
-                      href={`/assistant?q=${encodeURIComponent(q)}`}
+                    <ChatLink
+                      question={q}
                       className="group h-full flex items-center justify-between gap-3 rounded-lg border border-[var(--border)] bg-[var(--background)] px-3 py-2 text-sm text-[var(--muted)] hover:text-[var(--foreground)] hover:border-[var(--accent-40)] transition-colors"
                     >
                       {q}
                       <ArrowUpRight size={14} aria-hidden className="flex-shrink-0 text-[var(--accent)] opacity-60 group-hover:opacity-100" />
-                    </Link>
+                    </ChatLink>
                   </li>
                 ))}
               </ul>
@@ -90,9 +90,9 @@ export function Projects() {
                     {caseStudyCopy.readCta} <ArrowRight size={15} aria-hidden />
                   </TransitionLink>
                 )}
-                <Link href="/assistant" className={linkClass}>
+                <ChatLink className={linkClass}>
                   <MessageSquare size={15} aria-hidden /> {siteProject.assistantCta}
-                </Link>
+                </ChatLink>
                 <a href={siteProject.githubUrl} target="_blank" rel="noopener noreferrer" className={linkClass}>
                   <Code2 size={15} aria-hidden /> {siteProject.githubCta}
                 </a>
