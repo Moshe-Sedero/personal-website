@@ -38,6 +38,25 @@ export const heroCopy = {
   chatCta: "Interview my AI",
 } as const
 
+// The three chapters that scroll over the hero animation (orbit -> road -> AI).
+export const heroStory = [
+  {
+    label: "Orbit",
+    period: "2011 - 2021",
+    body: "Ten years as an engineering authority for communications satellites in orbit at IAI, where a wrong command can't be taken back.",
+  },
+  {
+    label: "Road",
+    period: "2021 - 2025",
+    body: "Simulation and perception data for autonomous vehicles at GM: a synthetic data pipeline taken from PoC to 5,000+ ML training datasets.",
+  },
+  {
+    label: "AI",
+    period: "2025 - now",
+    body: "Building with applied AI end to end, including this site and the assistant you can interview.",
+  },
+] as const
+
 export const contactCopy = {
   title: "Let's talk",
   body: "Happy to talk program management, space and autonomous systems, or applied AI. The fastest way to reach me is email.",
