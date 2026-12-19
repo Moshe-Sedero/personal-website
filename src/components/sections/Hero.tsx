@@ -15,6 +15,7 @@ export function Hero() {
               src="/Moshe-Hero-Profile-Picture.png"
               alt="Moshe Sedero"
               fill
+              sizes="(max-width: 640px) 128px, (max-width: 1024px) 144px, 192px"
               className="rounded-full object-cover"
               style={{
                 boxShadow: "0 0 0 2px var(--accent), 0 0 20px color-mix(in srgb, var(--accent) 20%, transparent)",
@@ -48,7 +49,7 @@ export function Hero() {
 
           {/* CTAs */}
           <div className="flex flex-wrap gap-4">
-            <Link
+            <a
               href={profile.cvPath}
               download
               className="inline-flex items-center gap-2 px-6 py-3 rounded-lg border text-sm font-medium transition-all hover:opacity-80"
@@ -56,10 +57,10 @@ export function Hero() {
             >
               <Download size={16} />
               Download CV
-            </Link>
+            </a>
             <Link
               href="/assistant"
-              className="inline-flex items-center gap-2 px-6 py-3 rounded-lg bg-[var(--accent)] text-white text-sm font-medium hover:opacity-90 transition-opacity shadow-lg"
+              className="inline-flex items-center gap-2 px-6 py-3 rounded-lg bg-[var(--accent)] text-[var(--accent-foreground)] text-sm font-medium hover:opacity-90 transition-opacity shadow-lg"
               style={{ boxShadow: "0 0 24px color-mix(in srgb, var(--accent) 40%, transparent)" }}
             >
               <MessageSquare size={16} />

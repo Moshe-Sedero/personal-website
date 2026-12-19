@@ -20,6 +20,7 @@ export function Projects() {
                   src={project.imageUrl}
                   alt={`${project.name} preview`}
                   fill
+                  sizes="(max-width: 640px) 100vw, 672px"
                   className="object-cover"
                 />
               </div>

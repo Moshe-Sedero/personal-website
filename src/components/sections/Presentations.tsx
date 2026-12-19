@@ -1,5 +1,4 @@
 import Image from "next/image"
-import Link from "next/link"
 import { Download, ExternalLink } from "lucide-react"
 import { presentations } from "@/data/presentations"
 import { TiltCard } from "@/components/TiltCard"
@@ -20,6 +19,7 @@ export function Presentations() {
                   src={p.thumbnailPath}
                   alt={`${p.title} thumbnail`}
                   fill
+                  sizes="(max-width: 640px) 100vw, 480px"
                   className="object-cover"
                 />
               </div>
@@ -45,8 +45,8 @@ export function Presentations() {
             </div>
             <div className="flex flex-wrap gap-3 pt-2">
               {(p.slidesUrl || p.pdfPath) && (
-                <Link
-                  href={(p.slidesUrl ?? p.pdfPath)!}
+                <a
+                  href={p.slidesUrl ?? p.pdfPath}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="inline-flex items-center gap-2 px-4 py-2 rounded-lg border text-sm hover:opacity-80 transition-opacity"
@@ -54,7 +54,7 @@ export function Presentations() {
                 >
                   <ExternalLink size={15} />
                   View
-                </Link>
+                </a>
               )}
               {p.pdfPath && (
                 <a

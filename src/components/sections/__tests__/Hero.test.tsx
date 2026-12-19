@@ -1,6 +1,7 @@
 import { render, screen } from '@testing-library/react'
 import { vi } from 'vitest'
 import { Hero } from '../Hero'
+import { profile } from '@/data/profile'
 
 vi.mock('next/link', () => ({
   default: ({ href, children, ...props }: { href: string; children: React.ReactNode; [key: string]: unknown }) => (
@@ -9,10 +10,10 @@ vi.mock('next/link', () => ({
 }))
 
 describe('Hero', () => {
-  it('renders name and title from profile data', () => {
+  it('renders name and sub-tagline from profile data', () => {
     render(<Hero />)
-    expect(screen.getByText('Moshe Sedero')).toBeInTheDocument()
-    expect(screen.getByText('Technical Project Manager')).toBeInTheDocument()
+    expect(screen.getByText(profile.name)).toBeInTheDocument()
+    expect(screen.getByText(profile.heroSubTagline)).toBeInTheDocument()
   })
 
   it('renders Download CV link', () => {

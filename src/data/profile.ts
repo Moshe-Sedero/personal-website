@@ -1,3 +1,11 @@
+export const siteUrl = "https://moshesedero.vercel.app"
+
+export const notFoundCopy = {
+  title: "This page is out of orbit",
+  body: "The page you are looking for does not exist or has moved.",
+  cta: "Back to the home page",
+} as const
+
 export const profile = {
   name: "Moshe Sedero",
   title: "Engineering Leader & Technical Project Manager",

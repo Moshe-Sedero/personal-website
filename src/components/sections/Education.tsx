@@ -1,3 +1,4 @@
+import Image from "next/image"
 import { GraduationCap } from "lucide-react"
 import { education } from "@/data/education"
 import { TiltCard } from "@/components/TiltCard"
@@ -13,9 +14,12 @@ export function Education() {
             className="bg-[var(--card)] border border-[var(--border)] rounded-xl overflow-hidden hover:border-[var(--accent)] transition-colors"
           >
             <div className="w-full">
-              <img
+              <Image
                 src="/aerospace_faculty_image.png"
                 alt="Aerospace Faculty"
+                width={2432}
+                height={1705}
+                sizes="(max-width: 768px) 100vw, 672px"
                 className="w-full h-auto opacity-80 hover:opacity-100 transition-opacity"
               />
             </div>

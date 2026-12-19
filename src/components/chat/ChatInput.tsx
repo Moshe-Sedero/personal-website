@@ -30,7 +30,7 @@ export function ChatInput({
       <button
         type="submit"
         disabled={isLoading || !input.trim()}
-        className="p-2.5 rounded-lg bg-[var(--accent)] text-white hover:bg-blue-600 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+        className="p-2.5 rounded-lg bg-[var(--accent)] text-[var(--accent-foreground)] hover:opacity-90 transition-opacity disabled:opacity-50 disabled:cursor-not-allowed"
         aria-label="Send message"
       >
         <Send size={16} />

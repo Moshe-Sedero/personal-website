@@ -38,7 +38,7 @@ export function Navbar() {
           ))}
           <Link
             href="/assistant"
-            className="text-sm px-3 py-1.5 rounded-md bg-[var(--accent)] text-white hover:opacity-90 transition-colors"
+            className="text-sm px-3 py-1.5 rounded-md bg-[var(--accent)] text-[var(--accent-foreground)] hover:opacity-90 transition-colors"
           >
             Chat ↗
           </Link>
@@ -69,7 +69,7 @@ export function Navbar() {
           ))}
           <Link
             href="/assistant"
-            className="text-sm px-3 py-1.5 rounded-md bg-[var(--accent)] text-white text-center"
+            className="text-sm px-3 py-1.5 rounded-md bg-[var(--accent)] text-[var(--accent-foreground)] text-center"
             onClick={() => setMobileOpen(false)}
           >
             Chat ↗

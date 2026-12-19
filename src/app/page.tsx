@@ -14,7 +14,7 @@ import { AnimatedSection } from "@/components/AnimatedSection"
 
 export default function Home() {
   return (
-    <main>
+    <main id="main">
       <Navbar />
       <Hero />
       <AnimatedSection><About /></AnimatedSection>

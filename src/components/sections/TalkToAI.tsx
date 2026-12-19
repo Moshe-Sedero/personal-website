@@ -17,7 +17,7 @@ export function TalkToAI() {
         </p>
         <Link
           href="/assistant"
-          className="inline-flex items-center gap-2 px-8 py-4 rounded-lg bg-[var(--accent)] text-white font-medium hover:opacity-90 transition-opacity"
+          className="inline-flex items-center gap-2 px-8 py-4 rounded-lg bg-[var(--accent)] text-[var(--accent-foreground)] font-medium hover:opacity-90 transition-opacity"
           style={{ boxShadow: "0 0 24px color-mix(in srgb, var(--accent) 30%, transparent)" }}
         >
           <MessageSquare size={18} />

@@ -14,12 +14,15 @@ export function ChatMessage({ message }: ChatMessageProps) {
     .map((p) => p.text)
     .join("")
 
+  // An assistant turn that failed before producing text is reported by the error banner instead.
+  if (!isUser && !text) return null
+
   return (
     <div className={`flex ${isUser ? "justify-end" : "justify-start"}`}>
       <div
         className={`max-w-[80%] rounded-lg px-4 py-3 text-sm leading-relaxed ${
           isUser
-            ? "bg-[var(--accent)] text-white"
+            ? "bg-[var(--accent)] text-[var(--accent-foreground)]"
             : "bg-[var(--card)] border border-[var(--border)] text-[var(--foreground)]"
         }`}
       >

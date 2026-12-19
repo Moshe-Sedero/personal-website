@@ -2,22 +2,45 @@ import { createGroq } from "@ai-sdk/groq"
 import { streamText, convertToModelMessages } from "ai"
 import type { UIMessage } from "ai"
 import { NextRequest } from "next/server"
+import { z } from "zod"
 import { buildSystemPrompt } from "@/lib/system-prompt"
 import { isRateLimited } from "@/lib/rate-limit"
 
 const groq = createGroq({
   apiKey: process.env.GROQ_API_KEY,
+  // Optional override, used to point local tests at a fake OpenAI-compatible server.
+  baseURL: process.env.GROQ_BASE_URL || undefined,
 })
 
-function getTextFromUIMessage(message: UIMessage): string {
+const MODEL = process.env.GROQ_MODEL ?? "llama-3.3-70b-versatile"
+const MAX_USER_CHARS = 500
+const MAX_PART_CHARS = 4000
+const MAX_MESSAGES = 40
+const WINDOW = 6
+
+// Only user and assistant turns are accepted, so a client cannot inject a "system" message.
+const partSchema = z
+  .object({ type: z.string(), text: z.string().max(MAX_PART_CHARS).optional() })
+  .passthrough()
+const messageSchema = z
+  .object({
+    id: z.string().max(200).optional(),
+    role: z.enum(["user", "assistant"]),
+    parts: z.array(partSchema).max(50),
+  })
+  .passthrough()
+const bodySchema = z.object({
+  messages: z.array(messageSchema).min(1).max(MAX_MESSAGES),
+})
+
+function textOf(message: { parts: { type: string; text?: string }[] }): string {
   return message.parts
-    .filter((p): p is { type: "text"; text: string } => p.type === "text")
+    .filter((p) => p.type === "text" && typeof p.text === "string")
     .map((p) => p.text)
     .join("")
 }
 
 export async function POST(req: NextRequest) {
-  // Rate limiting
   const ip =
     req.headers.get("x-forwarded-for")?.split(",")[0]?.trim() ??
     req.headers.get("x-real-ip") ??
@@ -30,43 +53,51 @@ export async function POST(req: NextRequest) {
     )
   }
 
-  let body: { messages?: unknown }
+  let raw: unknown
   try {
-    body = await req.json()
+    raw = await req.json()
   } catch {
     return Response.json({ error: "Invalid request body." }, { status: 400 })
   }
 
-  const { messages } = body
-
-  if (!Array.isArray(messages) || messages.length === 0) {
+  const parsed = bodySchema.safeParse(raw)
+  if (!parsed.success) {
     return Response.json({ error: "Invalid messages format." }, { status: 400 })
   }
 
-  // Validate last message length
-  const lastMessage = messages[messages.length - 1] as UIMessage
-  const lastMessageText = getTextFromUIMessage(lastMessage)
-  if (lastMessageText.length > 500) {
+  const { messages } = parsed.data
+  const last = messages[messages.length - 1]
+  if (last.role !== "user") {
+    return Response.json({ error: "The last message must come from the user." }, { status: 400 })
+  }
+  const lastText = textOf(last)
+  if (!lastText.trim()) {
+    return Response.json({ error: "Empty message." }, { status: 400 })
+  }
+  if (lastText.length > MAX_USER_CHARS) {
     return Response.json(
-      { error: "Message too long. Please keep it under 500 characters." },
+      { error: `Message too long. Please keep it under ${MAX_USER_CHARS} characters.` },
       { status: 413 }
     )
   }
 
-  // Convert UIMessages to ModelMessages and window to last 6
-  const recentUIMessages = (messages as UIMessage[]).slice(-6)
-  const recentMessages = await convertToModelMessages(recentUIMessages)
-
   try {
+    const recent = await convertToModelMessages(messages.slice(-WINDOW) as unknown as UIMessage[])
     const result = streamText({
-      model: groq("llama-3.3-70b-versatile"),
+      model: groq(MODEL),
       system: buildSystemPrompt(),
-      messages: recentMessages,
+      messages: recent,
       temperature: 0.7,
       maxOutputTokens: 800,
+      onError: ({ error }) => {
+        console.error("Chat stream error:", error)
+      },
     })
 
-    return result.toTextStreamResponse()
+    // The UI message stream carries errors to the client, so useChat can show them.
+    return result.toUIMessageStreamResponse({
+      onError: () => "The assistant is unavailable right now.",
+    })
   } catch (error) {
     console.error("Chat API error:", error)
     return Response.json(

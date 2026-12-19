@@ -25,7 +25,8 @@ Personal portfolio site for Moshe Sedero with an integrated AI chatbot assistant
 - **Muted variants:** `var(--accent-40/50/60)` defined in globals.css
 - **Background:** `var(--background)` = `#0a0a0a`
 - **Card background:** `var(--card)` = `#111111`
-- **Muted text:** `var(--muted)` = `#6b7280`
+- **Muted text:** `var(--muted)` = `#9ca3af` (raised from #6b7280 for WCAG AA contrast)
+- **Text on accent:** `var(--accent-foreground)` = `#04130a` (white on green fails contrast)
 - **Border:** `var(--border)` = `#1f2937`
 
 ## Component Patterns

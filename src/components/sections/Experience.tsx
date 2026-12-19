@@ -47,6 +47,7 @@ export function Experience() {
                       src={src}
                       alt={`${entry.company} visual ${k + 1}`}
                       fill
+                      sizes={entry.images?.length === 1 ? "(max-width: 768px) 100vw, 672px" : "(max-width: 768px) 50vw, 480px"}
                       className="object-cover opacity-80 hover:opacity-100 transition-opacity"
                     />
                   </div>
@@ -61,22 +62,24 @@ export function Experience() {
                 return (
                   <div key={j}>
                     <TiltCard className="bg-[var(--card)] border border-[var(--border)] rounded-xl p-5 hover:border-[var(--accent)] transition-colors">
-                      <div
-                        className={`flex items-center justify-between gap-2 cursor-pointer ${isOpen ? "mb-4" : ""}`}
+                      <h4 className={isOpen ? "mb-4" : ""}>
+                      <button
+                        type="button"
+                        className="w-full flex items-center justify-between gap-2 cursor-pointer text-left rounded-md"
                         onClick={() => toggle(key)}
                         aria-expanded={isOpen}
-                        role="button"
+                        aria-controls={`role-${i}-${j}`}
                       >
-                        <div className="flex flex-wrap items-baseline gap-2">
+                        <span className="flex flex-wrap items-baseline gap-2">
                           {role.title && (
-                            <h4 className="font-semibold text-[var(--foreground)]">{role.title}</h4>
+                            <span className="font-semibold text-[var(--foreground)]">{role.title}</span>
                           )}
                           {role.period && (
                             <span className="text-xs text-[var(--muted)] bg-[var(--background)] px-2 py-0.5 rounded-full border border-[var(--border)]">
                               {role.period}
                             </span>
                           )}
-                        </div>
+                        </span>
                         <span
                           className="flex items-center gap-1 flex-shrink-0 text-xs font-medium px-2.5 py-1 rounded-full border transition-colors"
                           style={{
@@ -86,11 +89,12 @@ export function Experience() {
                           }}
                         >
                           {isOpen ? "Hide details" : "Show details"}
-                          {isOpen ? <ChevronUp size={14} /> : <ChevronDown size={14} />}
+                          {isOpen ? <ChevronUp size={14} aria-hidden="true" /> : <ChevronDown size={14} aria-hidden="true" />}
                         </span>
-                      </div>
+                      </button>
+                      </h4>
                       {isOpen && (
-                        <ul className="space-y-2.5">
+                        <ul id={`role-${i}-${j}`} className="space-y-2.5">
                           {role.highlights.map((h, k) => (
                             <li key={k} className="flex gap-3 text-sm text-[var(--muted)] leading-relaxed">
                               <span className="flex-shrink-0 mt-0.5" style={{ color: "var(--accent-50)" }}>▸</span>
@@ -107,6 +111,7 @@ export function Experience() {
                             src={role.image}
                             alt={`${role.title} visual`}
                             fill
+                            sizes="(max-width: 768px) 100vw, 672px"
                             className="object-cover opacity-80 hover:opacity-100 transition-opacity"
                           />
                         </div>
