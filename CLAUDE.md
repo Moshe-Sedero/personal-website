@@ -14,7 +14,7 @@ Personal portfolio site for Moshe Sedero with an integrated AI chatbot assistant
 - @iconify/react for skill icons
 
 ## Key File Paths
-- **All site content (edit here for copy changes):** `src/data/` - profile.ts, experience.ts, skills.ts, projects.ts, presentations.ts, education.ts
+- **All site content (edit here for copy changes):** `src/data/` - profile.ts (also hero stats, hero/contact copy, nav, SEO strings), chat.ts, experience.ts, skills.ts, projects.ts, presentations.ts, education.ts
 - **Chatbot knowledge base:** `src/lib/system-prompt.ts` (reads from data/ files automatically)
 - **Page layout and section order:** `src/app/page.tsx`
 - **Global styles + CSS variables:** `src/app/globals.css`
@@ -32,7 +32,6 @@ Personal portfolio site for Moshe Sedero with an integrated AI chatbot assistant
 ## Component Patterns
 - **TiltCard** (`src/components/TiltCard.tsx`) - wrap any card with hover tilt effect
 - **AnimatedSection** (`src/components/AnimatedSection.tsx`) - scroll-in fade wrapper
-- **StatsRow** (`src/components/StatsRow.tsx`) - animated stats in hero
 
 ## Verification Command
 Always run before committing:
@@ -53,10 +52,10 @@ Never hardcode content in components - always put it in the data files.
 - Server components by default; add "use client" only when interactivity is needed
 
 ## Current Section Order (page.tsx)
-Hero - About - Skills - Experience - Education - Projects - TalkToAI - Presentations - Contact - Footer
+Hero - Experience - Projects - Skills - About - Presentations - Education - Contact - Footer
+(The chat is reached from the nav and the hero; there is no floating button or TalkToAI block.)
 
 ## Pending / Known Deferrals
 - Contact form (not yet implemented - links only for now)
-- Stats row items 3 and 4 (user deciding replacements)
 - More project cards (layout to be discussed before adding)
 - Chatbot reply formatting improvements (visual quality of AI responses)

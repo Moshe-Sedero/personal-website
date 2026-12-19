@@ -3,17 +3,8 @@
 import Link from "next/link"
 import { useState } from "react"
 import { Menu, X } from "lucide-react"
-import { profile } from "@/data/profile"
+import { profile, navLinks } from "@/data/profile"
 
-const navLinks = [
-  { label: "About", href: "/#about" },
-  { label: "Skills", href: "/#skills" },
-  { label: "Experience", href: "/#experience" },
-  { label: "Education", href: "/#education" },
-  { label: "Projects", href: "/#projects" },
-  { label: "Presentations", href: "/#presentations" },
-  { label: "Contact", href: "/#contact" },
-]
 
 export function Navbar() {
   const [mobileOpen, setMobileOpen] = useState(false)
@@ -49,6 +40,7 @@ export function Navbar() {
           className="md:hidden text-[var(--muted)]"
           onClick={() => setMobileOpen(!mobileOpen)}
           aria-label="Toggle menu"
+          aria-expanded={mobileOpen}
         >
           {mobileOpen ? <X size={20} /> : <Menu size={20} />}
         </button>

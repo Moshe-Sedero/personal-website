@@ -8,7 +8,8 @@ export const notFoundCopy = {
 
 export const profile = {
   name: "Moshe Sedero",
-  title: "Engineering Leader & Technical Project Manager",
+  title: "Technical Program Manager | Space, Autonomous Vehicles & AI",
+  heroHeadline: "Technical Program Manager for systems that can't fail.",
   heroTagline: "From Satellite Orbits to Autonomous Vehicles - Engineering at the Edge of Complex Systems",
   heroSubTagline: "14 years leading high-stakes engineering across space systems, autonomous vehicle R&D, and AI-assisted development",
   tagline:
@@ -23,3 +24,45 @@ export const profile = {
   github: "https://github.com/Moshe-Sedero",
   cvPath: "/cv.pdf",
 } as const
+
+// Shown in the hero. Keep to three numbers that are verifiable from the CV.
+export const heroStats = [
+  { value: "14+", label: "Years in engineering" },
+  { value: "5,000+", label: "ML training datasets delivered" },
+  { value: "3", label: "Global sites enabled" },
+] as const
+
+export const heroCopy = {
+  status: "Open to TPM roles",
+  primaryCta: "Get in touch",
+  secondaryCta: "Download CV",
+  chatCta: "Interview my AI",
+} as const
+
+export const contactCopy = {
+  title: "Let's talk",
+  body: "Looking for my next Technical Program Manager role. The fastest way to reach me is email.",
+  emailCta: "Email me",
+  linkedinCta: "LinkedIn",
+  cvCta: "Download CV",
+  githubCta: "GitHub",
+} as const
+
+export const seo = {
+  title: `${profile.name} - Technical Program Manager`,
+  description:
+    "Technical Program Manager with 14 years across space systems at IAI, autonomous vehicle R&D at GM, and applied AI.",
+  assistantTitle: `Interview ${profile.name}'s AI assistant`,
+  assistantDescription: "Ask anything about Moshe Sedero's background, experience, and skills.",
+  ogEyebrow: "Technical Program Manager",
+  assistantOgEyebrow: "Interview my AI",
+  assistantOgHeadline: "Ask my AI assistant about my experience.",
+} as const
+
+export const navLinks = [
+  { label: "Experience", href: "/#experience" },
+  { label: "Projects", href: "/#projects" },
+  { label: "Skills", href: "/#skills" },
+  { label: "About", href: "/#about" },
+  { label: "Contact", href: "/#contact" },
+] as const

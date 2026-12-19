@@ -1,9 +1,10 @@
 import { ChatPage } from "@/components/chat/ChatPage"
+import { seo } from "@/data/profile"
 
 export const metadata = {
-  title: "Chat with Moshe's AI Assistant",
-  description:
-    "Ask anything about Moshe Sedero's background, experience, and skills.",
+  title: seo.assistantTitle,
+  description: seo.assistantDescription,
+  openGraph: { title: seo.assistantTitle, description: seo.assistantDescription },
 }
 
 export default function AssistantPage() {

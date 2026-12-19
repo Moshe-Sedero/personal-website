@@ -1,7 +1,7 @@
 import { render, screen } from '@testing-library/react'
 import { vi } from 'vitest'
 import { Hero } from '../Hero'
-import { profile } from '@/data/profile'
+import { profile, heroCopy } from '@/data/profile'
 
 vi.mock('next/link', () => ({
   default: ({ href, children, ...props }: { href: string; children: React.ReactNode; [key: string]: unknown }) => (
@@ -10,9 +10,10 @@ vi.mock('next/link', () => ({
 }))
 
 describe('Hero', () => {
-  it('renders name and sub-tagline from profile data', () => {
+  it('renders name, headline and sub-tagline from profile data', () => {
     render(<Hero />)
     expect(screen.getByText(profile.name)).toBeInTheDocument()
+    expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent(profile.heroHeadline)
     expect(screen.getByText(profile.heroSubTagline)).toBeInTheDocument()
   })
 
@@ -21,8 +22,9 @@ describe('Hero', () => {
     expect(screen.getByText(/download cv/i)).toBeInTheDocument()
   })
 
-  it('renders Chat CTA', () => {
+  it('renders primary contact CTA and chat link', () => {
     render(<Hero />)
-    expect(screen.getByText(/chat with my ai/i)).toBeInTheDocument()
+    expect(screen.getByRole('link', { name: heroCopy.primaryCta })).toHaveAttribute('href', '#contact')
+    expect(screen.getByRole('link', { name: heroCopy.chatCta })).toHaveAttribute('href', '/assistant')
   })
 })

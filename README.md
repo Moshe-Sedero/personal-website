@@ -14,7 +14,7 @@ Personal professional portfolio website for TPM/TPgM job search, featuring an AI
 - **Rate limiting** - 20 requests/hour per IP (in-memory, best effort: each serverless instance keeps its own count)
 - **Input validation** - zod schema for chat requests (user/assistant roles only, length limits) and friendly error messages in the chat UI
 - **Streaming responses** - real-time text display via Vercel AI SDK
-- **Floating chat button** - always-visible CTA on the main page
+- **Chat entry points** - nav button and a hero link to /assistant
 - **Downloadable CV** - `/cv.pdf`
 - **SEO** - OpenGraph, Twitter card, robots.txt, sitemap.xml, JSON-LD Person data
 - **Analytics** - Vercel Analytics
@@ -50,7 +50,7 @@ src/
 │   ├── Footer.tsx
 │   ├── sections/             # Hero, About, Experience, Skills, Contact
 │   └── chat/                 # ChatPage, ChatMessages, ChatInput, ChatHero,
-│                             # ChatMessage, ChatLoading, ChatFloatingLink
+│                             # ChatMessage, ChatLoading
 ├── data/                     <- CONTENT SOURCE OF TRUTH
 │   ├── profile.ts            # Name, title, tagline, bio, contact
 │   ├── experience.ts         # Work history (GM, IAI, Self-directed)

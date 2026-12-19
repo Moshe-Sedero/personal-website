@@ -2,7 +2,7 @@ import type { Metadata } from "next"
 import { Geist, Geist_Mono } from "next/font/google"
 import { Analytics } from "@vercel/analytics/react"
 import { MotionProvider } from "@/components/MotionProvider"
-import { profile, siteUrl } from "@/data/profile"
+import { profile, siteUrl, seo } from "@/data/profile"
 import "./globals.css"
 
 const geistSans = Geist({ variable: "--font-geist-sans", subsets: ["latin"] })
@@ -19,20 +19,18 @@ const personJsonLd = {
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
-  title: "Moshe Sedero - Engineering Leader & Technical Project Manager",
-  description:
-    "Engineering leader with 14 years of experience - technical project delivery at General Motors R&D center, and space systems engineering at Israel Aerospace Industries.",
+  title: seo.title,
+  description: seo.description,
   openGraph: {
-    title: "Moshe Sedero - Engineering Leader & Technical Project Manager",
-    description:
-      "Engineering Leader | Technical Project Manager | Autonomous Vehicles & Aerospace Systems | Simulation & Synthetic Data",
+    title: seo.title,
+    description: seo.description,
     type: "website",
     url: siteUrl,
   },
   twitter: {
-    card: "summary",
-    title: "Moshe Sedero - Engineering Leader & Technical Project Manager",
-    description: "Engineering Leader | Technical Project Manager | Autonomous Vehicles & Aerospace Systems | Simulation & Synthetic Data",
+    card: "summary_large_image",
+    title: seo.title,
+    description: seo.description,
   },
 }
 
