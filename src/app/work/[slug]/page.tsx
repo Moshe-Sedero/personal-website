@@ -56,6 +56,8 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ slug
   const study = getCaseStudy((await params).slug)
   if (!study) notFound()
   const s = copy.sections
+  let n = 0
+  const next = () => ++n
 
   return (
     <>
@@ -101,16 +103,16 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ slug
           </div>
         )}
 
-        <Block index={1} title={s.context}>
+        <Block index={next()} title={s.context}>
           {study.context.map((p) => <p key={p}>{p}</p>)}
         </Block>
-        <Block index={2} title={s.role}>
+        <Block index={next()} title={s.role}>
           <Bullets items={study.responsibilities} />
         </Block>
-        <Block index={3} title={s.stakeholders}>
+        <Block index={next()} title={s.stakeholders}>
           <Bullets items={study.stakeholders} />
         </Block>
-        <Block index={4} title={s.risks}>
+        <Block index={next()} title={s.risks}>
           <ul className="grid gap-3">
             {study.risks.map((r) => (
               <li key={r.risk} className="spotlight-card rounded-xl p-5 space-y-2">
@@ -126,17 +128,17 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ slug
             ))}
           </ul>
         </Block>
-        <Block index={5} title={s.decisions}>
+        <Block index={next()} title={s.decisions}>
           <ul className="space-y-5">
             {study.decisions.map((d) => (
               <li key={d.decision}>
                 <p className="text-[var(--foreground)] font-medium">{d.decision}</p>
-                <p className="mt-1 text-sm">{d.why}</p>
+                {d.why && <p className="mt-1 text-sm">{d.why}</p>}
               </li>
             ))}
           </ul>
         </Block>
-        <Block index={6} title={s.outcomes}>
+        <Block index={next()} title={s.outcomes}>
           <ul className="grid gap-3 sm:grid-cols-2">
             {study.outcomes.map((o) => (
               <li key={o.label} className={`spotlight-card rounded-xl p-5 ${o.value ? "" : "sm:col-span-2"}`}>
@@ -146,8 +148,9 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ slug
             ))}
           </ul>
         </Block>
-        <Block index={7} title={s.differently}>
-          <Bullets items={study.differently} />
+        {(study.differently.length > 0 || study.links) && (
+        <Block index={next()} title={study.differently.length > 0 ? s.differently : s.links}>
+          {study.differently.length > 0 && <Bullets items={study.differently} />}
           {study.links && (
             <p className="pt-2 flex flex-wrap gap-4">
               {study.links.map((l) => (
@@ -158,6 +161,7 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ slug
             </p>
           )}
         </Block>
+        )}
 
         <aside className="spotlight-card rounded-2xl p-8 mt-10 flex flex-col sm:flex-row sm:items-center justify-between gap-5">
           <p className="text-xl font-bold text-[var(--foreground)]">{copy.contactTitle}</p>

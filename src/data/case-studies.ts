@@ -15,8 +15,10 @@ export interface CaseStudy {
   responsibilities: string[]
   stakeholders: string[]
   risks: { risk: string; mitigation: string }[]
-  decisions: { decision: string; why: string }[]
+  // "why" is optional: leave it out until the owner has confirmed the reasoning
+  decisions: { decision: string; why?: string }[]
   outcomes: { value?: string; label: string }[]
+  // Empty hides the section
   differently: string[]
   diagram?: DiagramKind
   // Header image; shares a view transition with the project tile that links here
@@ -36,6 +38,7 @@ export const caseStudyCopy = {
     decisions: "Key decisions",
     outcomes: "Outcome",
     differently: "What I'd do differently",
+    links: "Links",
   },
   riskLabel: "Risk",
   mitigationLabel: "Mitigation",
@@ -116,6 +119,64 @@ export const caseStudies: CaseStudy[] = [
     diagram: "delivery",
     image: "/site-preview.webp",
     links: [{ label: "Source on GitHub", href: "https://github.com/Moshe-Sedero/personal-website" }],
+  },
+  {
+    slug: "synthetic-data-pipeline",
+    status: "published",
+    title: "Synthetic data pipeline: from PoC to production",
+    summary:
+      "I owned a simulation-based synthetic data pipeline for perception ML teams at GM Technical Center Israel, from PoC to production: 5,000+ training datasets across 6 projects and 3 global locations, with 90% on-time delivery.",
+    period: "2024 - 2025",
+    role: "Technical Project Manager",
+    tags: ["Synthetic data", "ML training data", "Simulation", "Vendor management", "Self-service"],
+    context: [
+      "GM Technical Center Israel is an R&D hub for autonomous vehicle and ADAS technologies. Its perception (ML algorithm) teams needed sensor-level training data with ground truth, for work such as camera-based parking, object detection and free-space detection.",
+      "The simulator could not yet produce everything those teams needed, and the data was first delivered as a service by my team. In 2024 I was assigned as Technical Project Manager for the pipeline: turning perception requirements into specs, closing simulator gaps with internal developers and a commercial simulation vendor, checking every delivery before release, and turning the workflow into a self-service product.",
+    ],
+    responsibilities: [
+      "Translated perception teams' data requirements into engineering specifications and checked feasibility against the simulation platform.",
+      "Coordinated internal and vendor developers on new features and fixes, and ran regression and acceptance testing after each platform update.",
+      "Ran a validation checklist (ground truth, post-processing, stack health) on every data delivery before release to the data lake.",
+      "Ran progress meetings across perception, software, infrastructure and vendor teams, and tracked delivery metrics and bug status.",
+    ],
+    stakeholders: [
+      "Perception (ML algorithm) teams in Israel, the US and China",
+      "Product, program and technical project managers, up to Director level",
+      "Simulation infrastructure, data platform and DevOps developers",
+      "The simulation vendor's technical and product engineers",
+    ],
+    risks: [
+      {
+        risk: "Bad or incomplete data reaching model training.",
+        mitigation: "Co-defined a two-path review with the data platform team: an automatic pass, or human validation with failures logged as defects.",
+      },
+      {
+        risk: "Vendor platform updates breaking the pipeline.",
+        mitigation: "Ran regression and acceptance testing on each version before rollout, with zero critical regressions.",
+      },
+      {
+        risk: "The simulator lacking what perception teams needed.",
+        mitigation: "Mapped capabilities against requirements, set a content roadmap with timelines, and closed the gaps with the sensors team and the vendor.",
+      },
+      {
+        risk: "My team becoming the bottleneck.",
+        mitigation: "Built training, a knowledge base and office hours so developers could generate data themselves.",
+      },
+    ],
+    decisions: [
+      { decision: "Shift from a service my team ran to a self-service product." },
+      { decision: "Hand platform testing to the vendor." },
+      { decision: "Split validation into automatic and human paths." },
+    ],
+    outcomes: [
+      { value: "5,000+", label: "ML training datasets across 6 projects and 3 locations" },
+      { value: "90%", label: "On-time delivery" },
+      { value: "8", label: "Developers enabled to generate data on their own" },
+      { value: "~50%", label: "Autonomy reached by the China-based team" },
+      { value: "0", label: "Critical regressions across vendor platform updates" },
+    ],
+    differently: [],
+    diagram: "pipeline",
   },
 ]
 

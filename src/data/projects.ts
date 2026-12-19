@@ -37,7 +37,7 @@ export const projects: Project[] = [
 export const proofStats = [
   { value: "5,000+", label: "ML training datasets from a pipeline taken from PoC to production" },
   { value: "100+", label: "Satellite operators trained at IAI" },
-  { value: "20+", label: "Global workshops that made simulation self-serve" },
+  { value: "90%", label: "On-time delivery of synthetic training datasets at GM" },
 ] as const
 
 // This website, shown as a project in its own right.

@@ -14,6 +14,8 @@ export interface ExperienceEntry {
   tagline?: string
   period: string
   diagram?: DiagramKind
+  // Links the chapter to /work/<slug> when that case study is published
+  caseStudySlug?: string
   roles: Role[]
 }
 
@@ -40,16 +42,17 @@ export const experience: ExperienceEntry[] = [
     tagline: "Took a synthetic data pipeline from PoC to production for perception teams on three sites.",
     period: "2021 - June 2025",
     diagram: "pipeline",
+    caseStudySlug: "synthetic-data-pipeline",
     roles: [
       {
         title: "Technical Project Manager",
         period: "2024–2025",
         highlights: [
           "Owned a synthetic data pipeline end-to-end, from PoC to production.",
-          "Coordinated across Perception, DevOps, product, and program teams up to Director level, plus external vendors.",
+          "Coordinated across Perception, DevOps, product, and program teams up to Director level, plus an external simulation vendor.",
           "Delivered 5,000+ ML training datasets across 6 projects and 3 global locations.",
           "Directed compute cluster migration pilots, improving pipeline reliability.",
-          "Turned simulation workflows into self-service products - led 20+ global workshops, enabling 8 developers to self-serve.",
+          "Turned simulation workflows into self-service products - training and demos for 20+ participants, enabling 8 developers to self-serve.",
         ],
       },
       {

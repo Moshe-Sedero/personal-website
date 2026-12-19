@@ -1,11 +1,13 @@
 "use client"
 
 import { useState } from "react"
-import { ChevronDown } from "lucide-react"
+import { ArrowRight, ChevronDown } from "lucide-react"
 import { experience, type Role } from "@/data/experience"
 import { sectionCopy } from "@/data/profile"
 import { SectionHeading } from "@/components/SectionHeading"
 import { FlowDiagram } from "@/components/FlowDiagram"
+import { TransitionLink } from "@/components/ViewTransitions"
+import { caseStudyCopy, getCaseStudy } from "@/data/case-studies"
 
 function Highlights({ items, id }: { items: string[]; id?: string }) {
   return (
@@ -104,6 +106,14 @@ export function Experience() {
                     })
                   )}
                   {entry.diagram && <FlowDiagram kind={entry.diagram} />}
+                  {entry.caseStudySlug && getCaseStudy(entry.caseStudySlug) && (
+                    <TransitionLink
+                      href={`/work/${entry.caseStudySlug}`}
+                      className="inline-flex items-center gap-2 pt-1 text-sm font-medium text-[var(--accent)] hover:underline underline-offset-4"
+                    >
+                      {caseStudyCopy.readCta} <ArrowRight size={15} aria-hidden />
+                    </TransitionLink>
+                  )}
                 </div>
               </li>
             )
