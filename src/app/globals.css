@@ -275,25 +275,6 @@ body::after {
   opacity: 0.35;
 }
 
-/* Footer wordmark: outlined, fills with accent as it scrolls in (or on hover) */
-.wordmark {
-  font-size: clamp(3rem, 14.5vw, 13rem);
-  line-height: 0.85;
-  letter-spacing: -0.05em;
-  color: transparent;
-  -webkit-text-stroke: 1px color-mix(in srgb, var(--foreground) 22%, transparent);
-  background: linear-gradient(180deg, var(--accent) 10%, color-mix(in srgb, var(--accent) 12%, transparent) 95%) 0 0 / 0% 100% no-repeat;
-  -webkit-background-clip: text;
-  background-clip: text;
-  transition: background-size 0.9s cubic-bezier(0.2, 0, 0, 1);
-}
-.wordmark:hover {
-  background-size: 100% 100%;
-}
-@keyframes wordmark-fill {
-  to { background-size: 100% 100%; }
-}
-
 /* Education: a satellite on a dashed orbit */
 .orbit-dot {
   offset-path: ellipse(46% 32% at 50% 50%);
@@ -338,11 +319,6 @@ body::after {
       animation: rule-grow linear both;
       animation-timeline: view();
       animation-range: entry 0% cover 35%;
-    }
-    .wordmark {
-      animation: wordmark-fill linear both;
-      animation-timeline: view();
-      animation-range: entry 0% entry 100%;
     }
   }
 }

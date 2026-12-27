@@ -40,7 +40,7 @@ Personal portfolio site for Moshe Sedero with an integrated AI chatbot assistant
 - **AnimatedSection** (`src/components/AnimatedSection.tsx`) - scroll-in fade wrapper
 - **ChatDrawer / ChatLink** (`src/components/chat/`) - links to /assistant use `ChatLink`, which opens the chat in a side drawer (lazy-loaded) and falls back to the page; drawer and page share one conversation (`chat-store.ts`)
 - **CommandPalette** (`src/components/CommandPalette.tsx`) - Cmd/Ctrl+K menu; items built on the server in `src/lib/command-items.ts`, copy in `paletteCopy` (profile.ts)
-- **fx/** (`src/components/fx/`) - CountUp (hero stats), DecodeText (hero name), CopyEmail; all respect reduced motion. Scroll effects are CSS only in globals.css: `.reveal-word` (About), `.heading-reveal` / `.eyebrow-rule` (SectionHeading), `.scroll-progress` (Navbar), `.wordmark` (Footer), film grain on `body::after`
+- **fx/** (`src/components/fx/`) - CountUp (hero stats), DecodeText (hero name), CopyEmail; all respect reduced motion. Scroll effects are CSS only in globals.css: `.reveal-word` (About), `.heading-reveal` / `.eyebrow-rule` (SectionHeading), `.scroll-progress` (Navbar), film grain on `body::after`
 
 ## Verification Command
 Always run before committing:
