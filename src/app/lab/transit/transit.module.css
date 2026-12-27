@@ -1,0 +1,46 @@
+.root {
+  --navy: #10205a;
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  background: #ffffff;
+  color: var(--navy);
+  font-family: var(--font-plex-sans), sans-serif;
+}
+.orbit { --c: #0a4bd6; }
+.road { --c: #f0531c; }
+.ai { --c: #00a651; }
+.people { --c: #f5b800; }
+.head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 20px; padding: 20px clamp(16px, 3vw, 44px) 0; }
+.head h1 { font-size: clamp(30px, 4vw, 54px); font-weight: 700; letter-spacing: -0.045em; }
+.head p { font-size: 16px; }
+.mapWrap { flex: 1; min-height: 0; overflow-x: auto; display: flex; align-items: center; }
+.map { display: block; width: 100%; min-width: 860px; height: auto; max-height: calc(100svh - 260px); }
+.river { fill: none; stroke: #d5ecf8; stroke-width: 54; }
+.line { transition: opacity 0.3s; }
+.line[data-off="true"] { opacity: 0.13; }
+.track { fill: none; stroke: var(--c); stroke-width: 15; stroke-linejoin: round; stroke-linecap: round; stroke-dasharray: 1; animation: lay 1.8s cubic-bezier(0.6, 0, 0.1, 1) both; }
+.people .track { stroke-width: 9; }
+@keyframes lay { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+.train { fill: #fff; stroke: var(--navy); stroke-width: 2; }
+.station { cursor: pointer; outline: none; }
+.hit { fill: transparent; }
+.dot { fill: #fff; stroke: var(--navy); stroke-width: 6; transition: fill 0.2s; }
+.station:hover .dot { fill: var(--c); }
+.station[data-active="true"] .dot { fill: var(--navy); }
+.station:focus-visible .hit { stroke: var(--navy); stroke-width: 3; }
+.station text { fill: var(--navy); font-size: 21px; font-weight: 600; letter-spacing: -0.02em; paint-order: stroke; stroke: #fff; stroke-width: 6; stroke-linejoin: round; }
+.panel { display: grid; gap: 14px 32px; padding: 0 clamp(16px, 3vw, 44px) 60px; }
+@media (min-width: 1000px) { .panel { grid-template-columns: 1.2fr 1fr; align-items: center; } }
+.sign { background: var(--navy); color: #fff; padding: 14px 18px; border-bottom: 8px solid var(--c); display: flex; flex-wrap: wrap; gap: 4px 18px; align-items: baseline; min-height: 84px; }
+.sign strong { font-size: 24px; letter-spacing: -0.03em; }
+.sign span { font-size: 16px; line-height: 1.4; }
+.key { display: grid; grid-template-columns: repeat(2, 1fr); gap: 4px 20px; }
+.key button { display: flex; align-items: center; gap: 10px; width: 100%; min-height: 36px; font-size: 15px; font-weight: 600; text-align: left; cursor: pointer; }
+.key button[aria-pressed="true"] { text-decoration: underline; text-underline-offset: 4px; }
+.key i { width: 30px; height: 9px; flex-shrink: 0; background: var(--c); }
+.key small { font-weight: 400; font-size: 13px; }
+@media (prefers-reduced-motion: reduce) {
+  .track { animation: none; }
+  .train { display: none; }
+}

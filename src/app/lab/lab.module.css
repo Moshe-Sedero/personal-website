@@ -1,0 +1,9 @@
+.root { min-height: 100svh; display: flex; flex-direction: column; background: #111; color: #fff; font-family: var(--font-grotesk), sans-serif; }
+.root h1 { padding: 22px clamp(16px, 3vw, 40px); font-size: 20px; font-weight: 700; }
+.root ul { flex: 1; display: flex; flex-direction: column; }
+.root li { flex: 1; display: flex; background: var(--bg); color: var(--ink); transition: flex-grow 0.5s cubic-bezier(0.2, 0, 0, 1); }
+.root li:hover, .root li:focus-within { flex-grow: 2.2; }
+.root a { flex: 1; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 40px; padding: 16px clamp(16px, 3vw, 40px); }
+.root h2 { font-size: clamp(34px, 7vw, 104px); font-weight: 700; line-height: 0.95; letter-spacing: -0.055em; }
+.root p { max-width: 24em; font-size: 17px; line-height: 1.35; font-weight: 500; }
+@media (prefers-reduced-motion: reduce) { .root li { transition: none; } }

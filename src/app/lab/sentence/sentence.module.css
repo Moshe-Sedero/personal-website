@@ -1,0 +1,73 @@
+.root {
+  --bg: #f3efe6;
+  --ink: #15130f;
+  --shape: #ff5b2e;
+  position: relative;
+  min-height: 100svh;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: clamp(24px, 6vw, 96px);
+  padding-bottom: 96px;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-grotesk), sans-serif;
+  transition: background-color 0.7s ease, color 0.7s ease;
+}
+.root[data-mood="satellites"] { --bg: #0b1edb; --ink: #f3f5ff; --shape: #ffd84a; }
+.root[data-mood="cars"] { --bg: #ff5b2e; --ink: #1a0a04; --shape: #1a0a04; }
+.root[data-mood="ai"] { --bg: #c8f560; --ink: #10180a; --shape: #6a3df5; }
+.root[data-mood="fail"] { --bg: #111111; --ink: #f6f3ea; --shape: #e8232a; }
+.root[data-mood="talk"] { --bg: #ffc2dd; --ink: #2a0716; --shape: #0b1edb; }
+
+/* One shape, five lives: sun, planet, wheel, chip, stop sign, speech bubble */
+.shape {
+  position: absolute;
+  right: -6vmin;
+  bottom: -22vmin;
+  width: 54vmin;
+  height: 54vmin;
+  border-radius: 50%;
+  background: var(--shape);
+  transition: all 0.9s cubic-bezier(0.7, 0, 0.1, 1);
+}
+.root[data-mood="satellites"] .shape { right: 5vw; bottom: 80vh; width: 15vmin; height: 15vmin; box-shadow: 0 0 0 5vmin rgb(255 255 255 / 0.09), 0 0 0 12vmin rgb(255 255 255 / 0.05); }
+.root[data-mood="cars"] .shape { right: 4vw; bottom: -36vmin; width: 54vmin; height: 54vmin; background: transparent; border: 9vmin solid var(--shape); }
+.root[data-mood="ai"] .shape { right: 5vw; bottom: -20vmin; width: 34vmin; height: 34vmin; border-radius: 4vmin; transform: rotate(45deg); }
+.root[data-mood="fail"] .shape { right: 0; bottom: 0; width: 100vw; height: 2.6vmin; border-radius: 0; }
+.root[data-mood="talk"] .shape { right: 5vw; bottom: 4vh; width: 26vmin; height: 17vmin; border-radius: 9vmin 9vmin 0 9vmin; }
+
+.text {
+  position: relative;
+  max-width: 19em;
+  font-size: clamp(33px, min(5.6vw, 9.4vh), 92px);
+  font-weight: 700;
+  line-height: 1.06;
+  letter-spacing: -0.045em;
+  text-wrap: pretty;
+}
+.word {
+  display: inline;
+  font: inherit;
+  letter-spacing: inherit;
+  color: inherit;
+  cursor: pointer;
+  text-align: left;
+  text-decoration: underline;
+  text-decoration-thickness: 0.07em;
+  text-underline-offset: 0.1em;
+}
+.word:hover { background: var(--ink); color: var(--bg); text-decoration-color: transparent; }
+.word:focus-visible { outline: 3px solid var(--ink); outline-offset: 4px; }
+.more {
+  font-weight: 400;
+  animation: unfold 0.6s cubic-bezier(0.2, 0, 0, 1);
+}
+.more a, .more button { font: inherit; text-decoration: underline; cursor: pointer; }
+@keyframes unfold { from { opacity: 0; } }
+.hint { position: relative; margin-top: 4vh; font-size: 15px; font-weight: 500; }
+@media (prefers-reduced-motion: reduce) {
+  .root, .shape { transition: none; }
+  .more { animation: none; }
+}
