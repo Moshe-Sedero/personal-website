@@ -3,6 +3,8 @@ import { ArrowRight, Download, MessageSquare } from "lucide-react"
 import { profile, heroStats, heroCopy, heroStory } from "@/data/profile"
 import { HeroCanvas } from "@/components/HeroCanvas"
 import { ChatLink } from "@/components/chat/ChatLink"
+import { CountUp } from "@/components/fx/CountUp"
+import { DecodeText } from "@/components/fx/DecodeText"
 
 // The hero text and three story chapters scroll over a sticky WebGL canvas.
 // Without JavaScript or WebGL the page reads the same, over a static glow.
@@ -31,7 +33,7 @@ export function Hero() {
                     priority
                   />
                 </span>
-                {profile.name}
+                <DecodeText text={profile.name} />
               </span>
               <span className="block text-4xl sm:text-6xl font-extrabold tracking-tight leading-[1.05] text-[var(--foreground)]">
                 {profile.heroHeadline}
@@ -49,7 +51,7 @@ export function Hero() {
                     {stat.label}
                   </dt>
                   <dd className="order-first text-2xl sm:text-4xl font-bold font-mono text-[var(--foreground)]">
-                    {stat.value}
+                    <CountUp value={stat.value} />
                   </dd>
                 </div>
               ))}

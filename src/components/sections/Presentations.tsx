@@ -10,9 +10,9 @@ export function Presentations() {
       <SectionHeading index={5} {...sectionCopy.presentations} />
       <div className={`grid gap-6 ${presentations.length === 1 ? "max-w-2xl" : "sm:grid-cols-2"}`}>
         {presentations.map((p) => (
-          <article key={p.title} className="spotlight-card rounded-xl overflow-hidden">
+          <article key={p.title} className="group spotlight-card rounded-xl overflow-hidden">
             {p.thumbnailPath && (
-              <div className="aspect-video w-full relative">
+              <div className="zoom-media aspect-video w-full relative overflow-hidden">
                 <Image
                   src={p.thumbnailPath}
                   alt={`${p.title} thumbnail`}

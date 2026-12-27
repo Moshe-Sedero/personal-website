@@ -12,7 +12,7 @@ vi.mock('next/link', () => ({
 describe('Hero', () => {
   it('renders name, headline and sub-tagline from profile data', () => {
     render(<Hero />)
-    expect(screen.getByText(profile.name)).toBeInTheDocument()
+    expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent(profile.name)
     expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent(profile.heroHeadline)
     expect(screen.getByText(profile.heroSubTagline)).toBeInTheDocument()
   })

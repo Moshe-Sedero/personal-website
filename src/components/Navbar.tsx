@@ -1,6 +1,7 @@
 "use client"
 
 import Link from "next/link"
+import { usePathname } from "next/navigation"
 import { useEffect, useState } from "react"
 import { Menu, Search, X } from "lucide-react"
 import { profile, navLinks, navCopy } from "@/data/profile"
@@ -10,6 +11,23 @@ import { requestPalette } from "@/lib/chat-events"
 export function Navbar() {
   const [mobileOpen, setMobileOpen] = useState(false)
   const [shortcut, setShortcut] = useState("Ctrl K")
+  const [activeId, setActiveId] = useState<string | null>(null)
+  const pathname = usePathname()
+
+  // On the home page, mark the nav link of the section in the middle of the screen.
+  useEffect(() => {
+    if (pathname !== "/") return
+    const ids = navLinks.map((l) => l.href.split("#")[1]).filter(Boolean)
+    const sections = ids.map((id) => document.getElementById(id)).filter((el): el is HTMLElement => !!el)
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const e of entries) if (e.isIntersecting) setActiveId(e.target.id)
+      },
+      { rootMargin: "-45% 0px -50% 0px" },
+    )
+    sections.forEach((s) => observer.observe(s))
+    return () => observer.disconnect()
+  }, [pathname])
 
   // Shown after mount so the server and client render the same text first.
   useEffect(() => {
@@ -33,15 +51,23 @@ export function Navbar() {
 
         {/* Desktop nav */}
         <div className="hidden md:flex items-center gap-6">
-          {navLinks.map((link) => (
-            <Link
-              key={link.href}
-              href={link.href}
-              className="text-sm text-[var(--muted)] hover:text-[var(--foreground)] transition-colors"
-            >
-              {link.label}
-            </Link>
-          ))}
+          {navLinks.map((link) => {
+            const active = link.href.endsWith(`#${activeId}`)
+            return (
+              <Link
+                key={link.href}
+                href={link.href}
+                aria-current={active ? "location" : undefined}
+                className={`relative text-sm transition-colors hover:text-[var(--foreground)] ${active ? "text-[var(--foreground)]" : "text-[var(--muted)]"}`}
+              >
+                {link.label}
+                <span
+                  aria-hidden
+                  className={`absolute left-1/2 -bottom-2 w-1 h-1 -translate-x-1/2 rounded-full bg-[var(--accent)] transition-opacity ${active ? "opacity-100" : "opacity-0"}`}
+                />
+              </Link>
+            )
+          })}
           <button
             type="button"
             onClick={requestPalette}
@@ -70,6 +96,8 @@ export function Navbar() {
           </button>
         </div>
       </div>
+
+      <span aria-hidden className="scroll-progress" />
 
       {/* Mobile menu */}
       {mobileOpen && (

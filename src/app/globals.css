@@ -221,3 +221,138 @@ html {
     animation: none;
   }
 }
+
+/* ---------- Design pass: texture, progress, reveals, finale ---------- */
+
+/* Film grain over everything (static image, no blend mode, so scrolling stays cheap) */
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  pointer-events: none;
+  opacity: 0.045;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* Navbar scroll progress: a 1px accent line that fills as the page scrolls */
+.scroll-progress {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--accent) 30%, var(--accent));
+  transform-origin: 0 50%;
+  transform: scaleX(0);
+}
+@keyframes progress-grow {
+  to { transform: scaleX(1); }
+}
+
+/* Words light up as the reader reaches them (About statement) */
+.reveal-word {
+  display: inline-block; /* scroll timelines need a box, not an inline run */
+  color: var(--foreground);
+}
+.reveal-word[data-accent] {
+  color: var(--accent);
+}
+@keyframes word-lit {
+  from { color: color-mix(in srgb, var(--foreground) 16%, transparent); }
+}
+
+/* Big type: a soft top-to-bottom fade */
+.display-fade {
+  background: linear-gradient(180deg, var(--foreground) 30%, color-mix(in srgb, var(--foreground) 30%, transparent));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.finale-glow {
+  background: radial-gradient(60% 60% at 50% 100%, var(--accent-40), transparent 70%);
+  filter: blur(40px);
+  opacity: 0.35;
+}
+
+/* Footer wordmark: outlined, fills with accent as it scrolls in (or on hover) */
+.wordmark {
+  font-size: clamp(3rem, 14.5vw, 13rem);
+  line-height: 0.85;
+  letter-spacing: -0.05em;
+  color: transparent;
+  -webkit-text-stroke: 1px color-mix(in srgb, var(--foreground) 22%, transparent);
+  background: linear-gradient(180deg, var(--accent) 10%, color-mix(in srgb, var(--accent) 12%, transparent) 95%) 0 0 / 0% 100% no-repeat;
+  -webkit-background-clip: text;
+  background-clip: text;
+  transition: background-size 0.9s cubic-bezier(0.2, 0, 0, 1);
+}
+.wordmark:hover {
+  background-size: 100% 100%;
+}
+@keyframes wordmark-fill {
+  to { background-size: 100% 100%; }
+}
+
+/* Education: a satellite on a dashed orbit */
+.orbit-dot {
+  offset-path: ellipse(46% 32% at 50% 50%);
+  offset-rotate: 0deg;
+}
+@keyframes orbit {
+  to { offset-distance: 100%; }
+}
+
+/* Presentation and project images zoom gently on hover */
+.zoom-media img {
+  transition: transform 0.7s cubic-bezier(0.2, 0, 0, 1);
+}
+.group:hover .zoom-media img {
+  transform: scale(1.04);
+}
+
+@keyframes heading-in {
+  from { opacity: 0; transform: translateY(0.5em); filter: blur(6px); }
+}
+@keyframes rule-grow {
+  from { transform: scaleX(0); }
+}
+
+@supports (animation-timeline: view()) {
+  .scroll-progress {
+    animation: progress-grow linear both;
+    animation-timeline: scroll(root);
+  }
+  .reveal-word {
+    animation: word-lit linear both;
+    animation-timeline: view();
+    animation-range: cover 12% cover 32%;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .heading-reveal {
+      animation: heading-in linear both;
+      animation-timeline: view();
+      animation-range: entry 10% entry 90%;
+    }
+    .eyebrow-rule {
+      animation: rule-grow linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 35%;
+    }
+    .wordmark {
+      animation: wordmark-fill linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 100%;
+    }
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .orbit-dot {
+    animation: orbit 14s linear infinite;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .zoom-media img {
+    transition: none;
+  }
+}

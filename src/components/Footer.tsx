@@ -1,19 +1,23 @@
-import Link from "next/link"
+import { ArrowUp } from "lucide-react"
+import { footerCopy, profile } from "@/data/profile"
 
 export function Footer() {
   return (
-    <footer className="border-t border-[var(--border)] py-8 mt-24">
-      <div className="max-w-5xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-[var(--muted)]">
-        <p>Built with Next.js · Vercel AI SDK · Groq</p>
-        <Link
-          href="https://github.com/Moshe-Sedero/personal-website"
-          target="_blank"
-          rel="noopener noreferrer"
-          className="hover:text-[var(--foreground)] transition-colors"
-        >
-          View source on GitHub ↗
-        </Link>
+    <footer className="relative mt-16 border-t border-[var(--border)] overflow-hidden">
+      <div className="max-w-5xl mx-auto px-4 sm:px-6 pt-10 pb-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-[var(--muted)]">
+        <p>{footerCopy.builtWith}</p>
+        <div className="flex items-center gap-6">
+          <a href={footerCopy.sourceUrl} target="_blank" rel="noopener noreferrer" className="hover:text-[var(--foreground)] transition-colors">
+            {footerCopy.source} ↗
+          </a>
+          <a href="#main" className="inline-flex items-center gap-1.5 hover:text-[var(--foreground)] transition-colors">
+            <ArrowUp size={14} aria-hidden /> {footerCopy.backToTop}
+          </a>
+        </div>
       </div>
+      <p aria-hidden className="wordmark select-none whitespace-nowrap text-center font-extrabold px-2 pb-8">
+        {profile.name}
+      </p>
     </footer>
   )
 }

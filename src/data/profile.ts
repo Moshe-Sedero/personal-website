@@ -64,6 +64,8 @@ export const contactCopy = {
   linkedinCta: "LinkedIn",
   cvCta: "Download CV",
   githubCta: "GitHub",
+  copyCta: "Copy",
+  copiedCta: "Copied",
 } as const
 
 export const seo = {
@@ -119,4 +121,18 @@ export const paletteCopy = {
   assistant: "Chat with my AI (full page)",
   cvPdf: "Download CV (PDF)",
   cvMarkdown: "CV as plain text",
+} as const
+
+// About: profile.tagline is the large statement; these words in it are drawn in the accent color.
+export const aboutCopy = {
+  statementAccents: ["IAI", "GM's", "AI."],
+  // Labels over the three profile.highlights, in order
+  highlightLabels: ["Background", "How I work", "Track record"],
+} as const
+
+export const footerCopy = {
+  builtWith: "Built with Next.js, the Vercel AI SDK and Groq",
+  source: "View source on GitHub",
+  sourceUrl: "https://github.com/Moshe-Sedero/personal-website",
+  backToTop: "Back to top",
 } as const
